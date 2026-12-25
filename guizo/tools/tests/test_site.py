@@ -22,7 +22,7 @@ import sys
 import tempfile
 import tomllib
 import unittest
-from contextlib import contextmanager, redirect_stderr
+from contextlib import contextmanager, redirect_stderr, redirect_stdout
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest import mock
@@ -34,40 +34,15 @@ sys.path.insert(0, str(SITE))
 
 import build  # noqa: E402
 import changes  # noqa: E402
+import preview  # noqa: E402
 import programs  # noqa: E402
 from guizo_tools import corrections, records  # noqa: E402
+from preview import ANSWERS, stand_in  # noqa: E402
 from wording import Unfit  # noqa: E402
 
 HERE = "https://guizo-lang.org/"
-ANSWERS = {
-    "run": 7,
-    "date": "2026-12-23",
-    "base": {"code": 0, "printed": "Main.antt: 2 declaration(s) admitted"},
-    "guizo": {"code": 1, "printed": "Main.antt:12:9: TypeMismatch\n  computed as far as they go, the two types are `5 = 4` and `5 = 5`"},
-}
 # These have no closing tag in HTML.
 VOID = {"meta", "link", "input", "br", "img", "hr", "source", "wbr"}
-
-
-def stand_in(folder: Path) -> Path:
-    """A folder with what the build reads of the two checkers, each with a module that is not one."""
-    for name, commit in (("base", build.BASE_COMMIT), ("guizo", "c" * 40)):
-        for path, text in {
-            "sources/lib/antt-project.json": "{}\n",
-            "sources/lib/src/Nat.antt": f"-- the library of {name}\n",
-            "sources/docs/primer/src/Toy.antt": "-- the primer\n",
-            "licenses/crates/one.txt": "a license\n",
-            "licenses/index.json": json.dumps({"listed": [{"path": "crates/one.txt", "label": "one 1.0 (MIT)"}]}),
-        }.items():
-            place = folder / name / path
-            place.parent.mkdir(parents=True, exist_ok=True)
-            place.write_text(text, encoding="utf-8", newline="\n")
-        facts = {"commit": commit, "module_sha256": name * 8}
-        counts = {"files": 4471, "same": 4466, "no_answer": 5, "different_answer": 0, "must_be_rejected": 1884, "accepted_though_it_must_be_rejected": 0}
-        (folder / name / "antt.wasm.gz").write_bytes(gzip.compress(name.encode(), mtime=0))
-        (folder / name / "facts.json").write_text(json.dumps(facts), encoding="utf-8")
-        (folder / name / "comparison.json").write_text(json.dumps({"facts": facts, "all": counts}), encoding="utf-8")
-    return folder
 
 
 class Page(HTMLParser):
@@ -251,6 +226,27 @@ class Pages(unittest.TestCase):
                 sources = json.loads((self.output / "checker" / index[name]["sources"]).read_text(encoding="utf-8"))
                 self.assertEqual(sources["lib/src/Nat.antt"], f"-- the library of {name}\n")
                 self.assertIn("docs/primer/src/Toy.antt", sources)
+
+    def test_a_preview_says_that_it_is_one(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder) / "site"
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(preview.main([str(output)]), 0)
+            written = {path.relative_to(output).as_posix(): path.read_text(encoding="utf-8") for path in output.rglob("*.html")}
+        self.assertEqual(sorted(written), sorted(self.pages))
+        for name, text in written.items():
+            with self.subTest(page=name):
+                page = Page(text)
+                self.assertEqual(page.unclosed, [])
+                self.assertEqual((text.count(build.PREVIEW), page.meta("robots")), (1, "noindex"))
+                self.assertNotIn(build.PREVIEW, (self.output / name).read_text(encoding="utf-8"))
+        self.assertNotIn("robots", [attrs.get("name") for _, attrs in self.pages["index.html"].elements])
+
+    def test_a_preview_is_not_written_over_a_folder(self) -> None:
+        with redirect_stderr(io.StringIO()) as said, self.assertRaises(SystemExit) as end:
+            preview.main([str(self.output)])
+        self.assertEqual(end.exception.code, 2)
+        self.assertIn("is there already", said.getvalue())
 
     def test_two_builds_give_the_same_bytes(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
