@@ -311,6 +311,11 @@ main > .demo { padding-top: clamp(2.4rem, 5vw, 4.2rem); }
 .segment:focus-visible path:first-of-type { stroke: currentColor; stroke-width: 9; }
 .entries { padding: 0 0 4rem; }
 .entries article, .entries .next { padding: clamp(2.2rem, 4vw, 3.4rem) 0 0; max-width: 46rem; scroll-margin-top: 0; }
+.names { max-width: 46rem; padding-top: 1.4rem; }
+.names summary { padding: 0.65rem 0; font-weight: 700; cursor: pointer; }
+.names li { position: relative; border-top: 1px solid var(--quiet); }
+.names li::before { content: attr(value); position: absolute; left: 0; top: 0.6rem; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.names a { display: block; padding: 0.6rem 0 0.6rem 2.4rem; overflow-wrap: anywhere; }
 .entries .where { margin-top: 0.7rem; color: var(--quiet); }
 .entries dl { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: 0.6rem 1rem; margin: 1.1rem 0; }
 .entries dt { font-weight: 700; }

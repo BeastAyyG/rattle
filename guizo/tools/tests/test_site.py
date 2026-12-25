@@ -235,6 +235,18 @@ class Pages(unittest.TestCase):
         entries = [(attrs["id"], attrs["data-segment"]) for tag, attrs in self.pages["faults/index.html"].elements if tag == "article"]
         self.assertEqual(entries, [(it, listed[at // 5 * 5]) for at, it in enumerate(listed)])
 
+    def test_the_page_of_the_faults_lists_every_one(self) -> None:
+        text = (self.output / "faults/index.html").read_text(encoding="utf-8")
+        found = re.findall(r'<details class="names">\n<summary>(.*?)</summary>(.*?)</details>', text, re.S)
+        self.assertEqual(len(found), 1)
+        summary, names = found[0]
+        rows = re.findall(r'<li value="(\d+)"><a href="#([^"]+)">(.+?)</a></li>', names)
+        entries = re.findall(r'<article id="([^"]+)"[^>]*><h2>(.+?)</h2>', text)
+        self.assertEqual(rows, [(str(number), *entry) for number, entry in enumerate(entries, 1)])
+        self.assertEqual(len(rows), len(build.faults()))
+        self.assertIn(build.in_words(len(rows)), summary)
+        self.assertLess(text.index("</details>"), text.index("<article "))
+
     def test_the_statement_of_the_first_page_is_the_file_that_the_checkers_read(self) -> None:
         claim = (SITE / "demo/Main.antt").read_text(encoding="utf-8")
         shown = re.findall(r'<pre class="code" id="claim"[^>]*>(.*?)</pre>', (self.output / "index.html").read_text(encoding="utf-8"), re.S)

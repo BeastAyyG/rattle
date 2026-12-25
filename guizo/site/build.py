@@ -238,13 +238,21 @@ def printed(text: str) -> str:
     return re.sub(r"(computed as far as they go, the two types are .*)", r"<b>\1</b>", escape(text, quote=False))
 
 
+def fault_row(number: int, it: dict, page: str = "", more: str = "") -> str:
+    """A fault in a list, with its number among all of them and a link to it on the page of the faults."""
+    return f'<li value="{number}"><a href="{page}#{it["id"]}">{typeset(it["name"])}</a>{more}</li>'
+
+
 def fault_rows(listed: list[dict]) -> str:
-    """The faults that the first page names, each with its number among all of them."""
+    """The faults that the first page names."""
     return "\n".join(
-        f'<li value="{number}"><a href="faults/#{it["id"]}">{typeset(it["name"])}</a> <span>{typeset(it["where"])}</span></li>'
-        for number, it in enumerate(listed, 1)
-        if it.get("home")
+        fault_row(number, it, "faults/", f' <span>{typeset(it["where"])}</span>') for number, it in enumerate(listed, 1) if it.get("home")
     )
+
+
+def fault_names(listed: list[dict]) -> str:
+    """All faults by name, for the list at the head of their own page."""
+    return "\n".join(fault_row(number, it) for number, it in enumerate(listed, 1))
 
 
 def fault_entries(listed: list[dict]) -> str:
@@ -386,6 +394,7 @@ def build(output: Path, checkers: Checkers, answers: dict, commit: str, run: str
         "answers_day": day(answers["date"]),
         "rattle_still": woodcut.rattle([("", "")] * len(segments), "The rattle"),
         "fault_rows": fault_rows(corrected),
+        "fault_names": fault_names(corrected),
         "fault_entries": fault_entries(corrected),
         "tests_alone": "\n".join(f"<p>{prose(it['text'])}</p>" for it in tests_alone()),
         "claims_home": claims([it for it in proved if it.get("home")], 3),
