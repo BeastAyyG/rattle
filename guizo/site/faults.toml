@@ -198,6 +198,7 @@ text = "The checker can be built on a Mac with Apple silicon and on Linux on ARM
 files = [
   "antt/Cargo.lock",
   "antt/crates/antt-core/src/lib.rs",
+  "antt/crates/antt-core/tests/common/mod.rs",
   "antt/crates/antt-core/tests/core/shown.rs",
   "antt/crates/antt-elab/Cargo.toml",
   "antt/crates/antt-elab/build.rs",

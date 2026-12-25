@@ -1339,3 +1339,8 @@ reason = "The page says that the proved kernel runs on macOS too, as it does wit
 path = "antt/docs/kernel/proved.md"
 kind = "modified"
 reason = "The page says that the proved kernel runs on macOS too, as it does with the change of https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0."
+
+[[divergence]]
+path = "antt/crates/antt-core/tests/common/mod.rs"
+kind = "modified"
+reason = "The tests run antt-core without `timeout` on macOS, which has no such program. The form is that of Alec Fritsch, of Open Rattle, Apache-2.0, who did it for Windows: https://github.com/openrattleorg/rattle/commit/f08ccba6adf17f03ffa7255afff2d3bed4e24732."

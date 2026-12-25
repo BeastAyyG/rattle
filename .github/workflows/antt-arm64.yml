@@ -243,6 +243,9 @@ jobs:
             without 20dae9c0f36881f79911887c206ab4c8b335e949 '' \
               '-p antt --test cli_no_huge_pages' \
               a_running_antt_gets_no_huge_pages
+            without 1ed85462e8281f077bcc2e57ada6091277ec21b4 '' \
+              '-p antt-core --test antt_core_alone honest::' \
+              a_wrong_call_ends_with_2
           fi
           ! grep -q 'DOES NOT FAIL' "$RUNNER_TEMP/out/said.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
