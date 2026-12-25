@@ -5,6 +5,9 @@
 # standard library, refuses a false statement, and runs the tests of the sources. The compiler of
 # Rattle is no part of this: it runs on Linux on x86-64 alone.
 #
+# Linux is asked on each change. macOS is asked each week and by hand: the forge often has no machine with it, and
+# then ends the jobs that wait for one, which would be a failure that no change caused.
+#
 # The tests are asked for in parts, one on each machine, because they take two hours and a half in one.
 name: antt-arm64
 
@@ -22,14 +25,16 @@ on:
       - "guizo/ci/antt-smoke.sh"
       - "guizo/ci/smoke/**"
       - ".github/workflows/antt-arm64.yml"
+  schedule:
+    - cron: "17 5 * * 6"
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  # A machine with macOS can take hours to come, so on a branch no push takes the place in the line of an earlier one.
-  group: antt-arm64-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  # A new push to a pull request ends the run of the one before it. Nothing else ends a run.
+  group: antt-arm64-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
 # (`shell: bash` is with pipefail, so that a failure on the left of a pipe is seen.)
@@ -39,10 +44,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { system: macos, machine: macos-latest }
-          - { system: linux, machine: ubuntu-24.04-arm }
-    runs-on: ${{ matrix.machine }}
+        system: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["macos", "linux"]' || '["linux"]') }}
+    runs-on: ${{ matrix.system == 'macos' && 'macos-latest' || 'ubuntu-24.04-arm' }}
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -105,7 +108,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        system: [macos, linux]
+        system: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["macos", "linux"]' || '["linux"]') }}
         # What each part asks for stands in the step that runs the tests.
         part: [elaborator, incremental, command-1, command-2, rest]
     runs-on: ${{ matrix.system == 'macos' && 'macos-latest' || 'ubuntu-24.04-arm' }}
@@ -169,7 +172,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        system: [macos, linux]
+        system: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["macos", "linux"]' || '["linux"]') }}
     runs-on: ${{ matrix.system == 'macos' && 'macos-latest' || 'ubuntu-24.04-arm' }}
     timeout-minutes: 120
     steps:
@@ -248,3 +251,27 @@ jobs:
           name: taken-out-${{ matrix.system }}
           path: ${{ runner.temp }}/out/
           retention-days: 90
+
+  # Miri runs the tests of the proved kernel's unsafe code and looks at each access to memory. It takes the place of the
+  # calls to the system, so it says nothing of those for macOS.
+  miri:
+    name: Miri on the memory of the proved kernel
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/guizo/try-mac'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The toolchain of AnTT, with Miri
+        working-directory: antt
+        shell: bash
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal --component miri --component rust-src
+      - name: Run Miri
+        working-directory: antt
+        shell: bash
+        run: |
+          kernels/proved/miri.sh
+          cat kernels/proved/miri-checked | tee -a "$GITHUB_STEP_SUMMARY"
