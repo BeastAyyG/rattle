@@ -1,0 +1,157 @@
+# Copyright 2026 Caio Figueirôa
+# SPDX-License-Identifier: Apache-2.0
+
+# AnTT on ARM64: on macOS with Apple silicon, and on Linux. On each it builds the checker, checks the
+# standard library, refuses a false statement, and runs the tests of the sources. The compiler of
+# Rattle is no part of this: it runs on Linux on x86-64 alone.
+#
+# The tests are asked for in parts, one on each machine, because they take two hours and a half in one.
+name: antt-arm64
+
+on:
+  push:
+    branches: [main, guizo/try-mac]
+    paths:
+      - "antt/**"
+      - "guizo/ci/antt-smoke.sh"
+      - "guizo/ci/smoke/**"
+      - ".github/workflows/antt-arm64.yml"
+  pull_request:
+    paths:
+      - "antt/**"
+      - "guizo/ci/antt-smoke.sh"
+      - "guizo/ci/smoke/**"
+      - ".github/workflows/antt-arm64.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: antt-arm64-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash # With pipefail, so that a failure on the left of a pipe is seen.
+
+jobs:
+  build:
+    name: build (${{ matrix.system }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: macos, machine: macos-latest }
+          - { system: linux, machine: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Machine
+        run: |
+          if [ "$RUNNER_OS" = macOS ]; then
+            sw_vers
+            sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize
+          else
+            guizo/ci/machine-facts.sh
+          fi | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: The toolchain of AnTT
+        working-directory: antt
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal
+      - name: Build
+        working-directory: antt
+        run: |
+          SECONDS=0
+          cargo build --locked --release -p antt -p antt-core
+          echo "Built in $SECONDS seconds." | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir "$RUNNER_TEMP/out"
+          cp target/release/antt target/release/antt-core LICENSE NOTICE.md "$RUNNER_TEMP/out/"
+          cd "$RUNNER_TEMP/out"
+          shasum -a 256 antt antt-core | tee SHA256SUMS
+          file antt antt-core
+      - name: Check the standard library, and again from the cache
+        working-directory: antt
+        run: |
+          export ANTT_CACHE_DIR=$RUNNER_TEMP/cache
+          mkdir "$ANTT_CACHE_DIR"
+          target/release/antt check lib 2>&1 | tee "$RUNNER_TEMP/first.log"
+          target/release/antt check lib 2>&1 | tee "$RUNNER_TEMP/second.log"
+          tail -n 2 "$RUNNER_TEMP/first.log" "$RUNNER_TEMP/second.log" >> "$GITHUB_STEP_SUMMARY"
+          find "$ANTT_CACHE_DIR" -type f | wc -l
+      - name: Check the library again with the proved kernel
+        if: ${{ !cancelled() }}
+        working-directory: antt
+        run: target/release/antt-core -j 3 --show std.Nat.add_comm "$RUNNER_TEMP/cache" 2>&1 | tail -n 5 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Accept what is true, and refuse what is false
+        if: ${{ !cancelled() }}
+        run: guizo/ci/antt-smoke.sh antt/target/release/antt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: antt-${{ matrix.system }}-arm64
+          path: ${{ runner.temp }}/out/
+          retention-days: 90
+
+  tests:
+    name: tests (${{ matrix.system }}, ${{ matrix.part }})
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [macos, linux]
+        # What each part asks for stands in the step that runs the tests.
+        part: [elaborator, incremental, command-1, command-2, rest]
+    runs-on: ${{ matrix.system == 'macos' && 'macos-latest' || 'ubuntu-24.04-arm' }}
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The toolchain of AnTT
+        working-directory: antt
+        run: |
+          channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
+          rustup toolchain install "$channel" --profile minimal
+      - name: Run the tests
+        working-directory: antt
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          mkdir "$RUNNER_TEMP/out"
+          status=0
+          asked() {
+            cargo test --locked --no-fail-fast "$@" 2>&1 | tee -a "$RUNNER_TEMP/out/tests.log" || status=1
+          }
+          # The tests of the command line but the longest one: every second of them, from the first or the second.
+          half() {
+            cargo metadata --locked --no-deps --format-version 1 | python3 -c '
+          import json, sys
+          package = next(it for it in json.load(sys.stdin)["packages"] if it["name"] == "antt")
+          names = sorted(it["name"] for it in package["targets"] if it["kind"] == ["test"] and it["name"] != "incremental_oracle")
+          print(" ".join(f"--test {it}" for it in names[int(sys.argv[1])::2]))' "$1"
+          }
+          case $PART in
+            elaborator) asked -p antt-elab --lib ;;
+            incremental) asked -p antt --test incremental_oracle ;;
+            command-1) read -r -a names <<< "$(half 0)"; asked -p antt --bins "${names[@]}" ;;
+            command-2) read -r -a names <<< "$(half 1)"; asked -p antt "${names[@]}" ;;
+            rest)
+              asked --workspace --exclude antt --exclude antt-elab
+              asked -p antt-elab --test '*'
+              asked -p antt-elab --doc
+              ;;
+          esac
+          awk '/^test result: / { programs++; passed += $4; failed += $6; ignored += $8 }
+               END { printf "programs\t%d\npassed\t%d\nfailed\t%d\nignored\t%d\n", programs, passed, failed, ignored }' \
+            "$RUNNER_TEMP/out/tests.log" | tee "$RUNNER_TEMP/out/facts.tsv"
+          grep -E '^test .* \.\.\. FAILED$|^error|has overflowed its stack|signal: ' "$RUNNER_TEMP/out/tests.log" || true
+          exit "$status"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: tests-${{ matrix.system }}-${{ matrix.part }}
+          path: ${{ runner.temp }}/out/
+          retention-days: 90
