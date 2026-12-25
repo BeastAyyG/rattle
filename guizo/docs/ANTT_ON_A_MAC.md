@@ -57,4 +57,4 @@ Write 5 in place of 4 and check again. The checker names `two-plus-two`, and the
 
 ## What was tested
 
-The workflow `antt-arm64` builds the checker on macOS on each change of it, checks the library, runs the two projects of `guizo/ci/smoke`, and asks for the tests of AnTT. On 2026-12-25 the build and the checks passed on macOS 26 with Apple M1. The tests have not been seen to pass there yet. [TESTING.md](TESTING.md#antt-on-arm64) has the runs.
+The workflow `antt-arm64` builds the checker on macOS each week, and when someone asks for it, checks the library, runs the two projects of `guizo/ci/smoke`, and asks for the tests of AnTT. On 2026-12-25 the build and the checks passed on macOS 26 with Apple M1. Most of the tests have not been measured there yet. [TESTING.md](TESTING.md#antt-on-arm64) has the runs.

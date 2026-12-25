@@ -85,8 +85,8 @@ missing = "A web server, a database, an interface on a screen"
 [[area]]
 id = "systems"
 name = "Systems"
-there = "Linux on x86-64 with AVX2"
-missing = "macOS, Windows, ARM64"
+there = "Linux on x86-64 with AVX2. The checker alone also on ARM64: on Linux, and in part on macOS"
+missing = "Windows, and programs for ARM64 and macOS"
 
 # The language
 
@@ -1299,9 +1299,9 @@ area = "systems"
 name = "AnTT, the checker, on Linux on ARM64"
 state = "partly"
 origin = "guizo"
-file = "guizo/measurements/antt-recheck-run-50836164735-arm64.json"
-shows = '"Architecture": "aarch64"'
-note = "It built there and checked its library twice. Its tests have not run there, and the compiler does not go there."
+file = "guizo/docs/TESTING.md"
+shows = "340 programs of tests, 9,843 tests passed, none failed"
+note = "The checker builds there, checks its library, and passes all of its tests. The compiler does not go there."
 
 [[feature]]
 area = "systems"
@@ -1313,15 +1313,17 @@ issue = 27
 
 [[feature]]
 area = "systems"
-name = "macOS"
-state = "not yet"
-file = "guizo/docs/KNOWN_LIMITATIONS.md"
-shows = "Nothing is built or proved on Windows or on macOS."
+name = "AnTT, the checker, on macOS"
+state = "partly"
+origin = "guizo"
+file = "guizo/docs/ANTT_ON_A_MAC.md"
+shows = "Most of the tests have not been measured there yet."
+note = "On Apple silicon it builds, checks its library and refuses a false statement. Most of its tests have not run there yet. The compiler does not go there."
 
 [[feature]]
 area = "systems"
 name = "Programs for Windows"
 state = "not yet"
 file = "guizo/docs/KNOWN_LIMITATIONS.md"
-shows = "Nothing is built or proved on Windows or on macOS."
+shows = "Nothing is built or proved on Windows."
 note = "The repository checks out there. The compiler does not run there."
