@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: /dev/full is asked where the system has it.
 
 //! What a command does where standard output or standard error cannot be written. It does not panic.
 //!

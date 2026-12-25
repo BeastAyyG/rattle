@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: what is for macOS alone counts in the stamp of the sources there alone.
 
 //! Stamps this crate with a hash of the sources that decide what it elaborates, for the artifact
 //! cache (`antt_elab::artifact::kernel_build`; docs/packaging.md §4.3a): this crate and every

@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: a test that needs /dev/full runs on Linux alone.
 
 //! What `--show` prints, whole.
 

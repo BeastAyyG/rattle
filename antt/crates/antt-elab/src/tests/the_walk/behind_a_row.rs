@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: no two files whose names differ in case alone.
 
 //! Down from a module that another passes on: a child behind a row, by whatever else the file names.
 

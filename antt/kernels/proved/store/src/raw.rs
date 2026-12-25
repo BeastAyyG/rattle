@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: the memory of the proved kernel on macOS.
 
 //! TRUSTED: nodes in memory. The proof's class `Raw` states what it assumes of this file:
 //! a node reads back as it was made, and a link or a cell holds only what was put there.

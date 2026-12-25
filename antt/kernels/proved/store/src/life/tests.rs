@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: a test that needs `ulimit` runs on Linux alone.
 
 //! The proof leaves out raw.rs, and that equal trees are one word. Both are tested here against plain data.
 

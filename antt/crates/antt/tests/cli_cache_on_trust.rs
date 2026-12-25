@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: what needs /dev/full is a test of its own, on Linux alone.
 
 //! What a check takes from the cache it takes ON TRUST,
 //! and it says so. An unchanged declaration group installed from the cache's

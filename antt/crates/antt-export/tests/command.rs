@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: two tests that need `ulimit -v` do not run on macOS.
 
 //! The command itself, started as a program (`docs/export-format.md`, section 7): what it writes, what
 //! it leaves alone, and its exit statuses.

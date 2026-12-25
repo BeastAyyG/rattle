@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: the stack is measured from a fixed frame.
 
 //! The library behind `nat` knows nothing of the kernel's stack budget. So a call that starts just above
 //! the budget's floor must fit into `StackBudget::MARGIN`.

@@ -1,5 +1,6 @@
 # Copyright 2026 Anthropic PBC
 # SPDX-License-Identifier: Apache-2.0
+# Modified by the Guizo project: antt-elab reads the build id of its executable on macOS.
 
 # antt's surface language: lexer, layout, parser, formatter, scope checking and elaboration into kernel terms — outside the trusted base.
 [package]
