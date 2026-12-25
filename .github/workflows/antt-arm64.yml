@@ -32,10 +32,7 @@ concurrency:
   group: antt-arm64-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
-defaults:
-  run:
-    shell: bash # With pipefail, so that a failure on the left of a pipe is seen.
-
+# (`shell: bash` is with pipefail, so that a failure on the left of a pipe is seen.)
 jobs:
   build:
     name: build (${{ matrix.system }})
@@ -45,9 +42,9 @@ jobs:
         include:
           - { system: macos, machine: macos-latest }
           # (for now, to see which of them the forge has machines for)
-          - { system: macos-14, machine: macos-14 }
           - { system: macos-15, machine: macos-15 }
           - { system: macos-26, machine: macos-26 }
+          - { system: macos-15-intel, machine: macos-15-intel }
           - { system: linux, machine: ubuntu-24.04-arm }
     runs-on: ${{ matrix.machine }}
     timeout-minutes: 90
@@ -56,6 +53,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Machine
+        shell: bash
         run: |
           if [ "$RUNNER_OS" = macOS ]; then
             sw_vers
@@ -65,11 +63,13 @@ jobs:
           fi | tee -a "$GITHUB_STEP_SUMMARY"
       - name: The toolchain of AnTT
         working-directory: antt
+        shell: bash
         run: |
           channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
           rustup toolchain install "$channel" --profile minimal
       - name: Build
         working-directory: antt
+        shell: bash
         run: |
           SECONDS=0
           cargo build --locked --release -p antt -p antt-core
@@ -81,6 +81,7 @@ jobs:
           file antt antt-core
       - name: Check the standard library, and again from the cache
         working-directory: antt
+        shell: bash
         run: |
           export ANTT_CACHE_DIR=$RUNNER_TEMP/cache
           mkdir "$ANTT_CACHE_DIR"
@@ -91,9 +92,11 @@ jobs:
       - name: Check the library again with the proved kernel
         if: ${{ !cancelled() }}
         working-directory: antt
+        shell: bash
         run: target/release/antt-core -j 3 --show std.Nat.add_comm "$RUNNER_TEMP/cache" 2>&1 | tail -n 5 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Accept what is true, and refuse what is false
         if: ${{ !cancelled() }}
+        shell: bash
         run: guizo/ci/antt-smoke.sh antt/target/release/antt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -117,6 +120,7 @@ jobs:
           persist-credentials: false
       - name: The toolchain of AnTT
         working-directory: antt
+        shell: bash
         run: |
           channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
           rustup toolchain install "$channel" --profile minimal
@@ -124,6 +128,7 @@ jobs:
         working-directory: antt
         env:
           PART: ${{ matrix.part }}
+        shell: bash
         run: |
           mkdir "$RUNNER_TEMP/out"
           status=0
@@ -161,11 +166,15 @@ jobs:
           path: ${{ runner.temp }}/out/
           retention-days: 90
 
-  # What was brought from another project for macOS has to be asked for there. Each commit is taken out alone, and
-  # the tests that it is for must fail. The other corrections of the base are shown so by corrections.yml, on Linux.
+  # What was brought from another project for these systems has to be asked for there. Each commit is taken out alone,
+  # and the tests that it is for must fail. The other corrections are shown so by corrections.yml, on Linux on x86-64.
   taken-out:
-    name: each correction taken out (macos)
-    runs-on: macos-latest
+    name: each correction taken out (${{ matrix.system }})
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [macos, linux]
+    runs-on: ${{ matrix.system == 'macos' && 'macos-latest' || 'ubuntu-24.04-arm' }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -174,10 +183,14 @@ jobs:
           fetch-depth: 0
       - name: The toolchain of AnTT
         working-directory: antt
+        shell: bash
         run: |
           channel=$(sed -n 's/^channel = "\(.*\)"$/\1/p' rust-toolchain.toml)
           rustup toolchain install "$channel" --profile minimal
       - name: Take each one out
+        shell: bash
+        env:
+          SYSTEM: ${{ matrix.system }}
         run: |
           mkdir "$RUNNER_TEMP/out"
           # without COMMIT 'FILES THAT STAY' 'WHAT CARGO TEST IS ASKED' TEST...: every TEST has to fail.
@@ -199,30 +212,36 @@ jobs:
               fi
             done | tee -a "$RUNNER_TEMP/out/said.txt"
           }
-          without 5f7a5e0c833e5b3af8386e8593bcdca671b53e35 '' \
-            '-p antt-elab --lib the_build_stamp_names_sources_and_executable' \
-            the_build_stamp_names_sources_and_executable
-          without 22ae8e0c420fa834160e8712d22c1b26bcfd0181 'antt/kernels/proved/store/src/raw/tests.rs' \
-            '-p antt-proved-store what_a_reset_gives_back_reads_as_zero' \
-            what_a_reset_gives_back_reads_as_zero
-          without 596f1149a03cd6ad0b580ef00907684f0d40ce6a '' \
-            '-p antt-core -p antt --test antt_core_alone --test cli_streams_that_cannot_be_written' \
-            a_print_that_cannot_be_written_is_no_yes no_command_panics_where_standard_error_cannot_be_written
-          without d183b6c3564d7a085bc43abaa05783f87bc21abe '' \
-            '-p antt-elab --lib -- by_eye covers_it_whether behind_each_of_several_rows' \
-            a_name_that_cannot_be_read_by_eye_is_an_error_not_a_skip \
-            a_child_spelled_like_the_library_covers_it_whether_or_not_it_can_be_had \
-            a_path_goes_down_behind_each_of_several_rows
-          without b3125b532509917c19b570009a182f4dfdbc0192 '' \
-            '-p antt-export' \
-            a_full_arena_is_said_in_words no_room_for_the_working_thread_is_said_in_words
-          without 20dae9c0f36881f79911887c206ab4c8b335e949 '' \
-            '-p antt --test cli_no_huge_pages' \
-            a_running_antt_gets_no_huge_pages
+          if [ "$SYSTEM" = linux ]; then
+            without 6ae6186670d2c6b00ccd90c7d80d9e21afa434f7 '' \
+              '-p antt-native --test nat_fits_the_stack_margin' \
+              no_call_takes_a_third_of_the_margin
+          else
+            without 5f7a5e0c833e5b3af8386e8593bcdca671b53e35 '' \
+              '-p antt-elab --lib the_build_stamp_names_sources_and_executable' \
+              the_build_stamp_names_sources_and_executable
+            without 22ae8e0c420fa834160e8712d22c1b26bcfd0181 'antt/kernels/proved/store/src/raw/tests.rs' \
+              '-p antt-proved-store what_a_reset_gives_back_reads_as_zero' \
+              what_a_reset_gives_back_reads_as_zero
+            without 596f1149a03cd6ad0b580ef00907684f0d40ce6a '' \
+              '-p antt-core -p antt --test antt_core_alone --test cli_streams_that_cannot_be_written' \
+              a_print_that_cannot_be_written_is_no_yes no_command_panics_where_standard_error_cannot_be_written
+            without d183b6c3564d7a085bc43abaa05783f87bc21abe '' \
+              '-p antt-elab --lib -- by_eye covers_it_whether behind_each_of_several_rows' \
+              a_name_that_cannot_be_read_by_eye_is_an_error_not_a_skip \
+              a_child_spelled_like_the_library_covers_it_whether_or_not_it_can_be_had \
+              a_path_goes_down_behind_each_of_several_rows
+            without b3125b532509917c19b570009a182f4dfdbc0192 '' \
+              '-p antt-export' \
+              a_full_arena_is_said_in_words no_room_for_the_working_thread_is_said_in_words
+            without 20dae9c0f36881f79911887c206ab4c8b335e949 '' \
+              '-p antt --test cli_no_huge_pages' \
+              a_running_antt_gets_no_huge_pages
+          fi
           ! grep -q 'DOES NOT FAIL' "$RUNNER_TEMP/out/said.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with:
-          name: taken-out-macos
+          name: taken-out-${{ matrix.system }}
           path: ${{ runner.temp }}/out/
           retention-days: 90
