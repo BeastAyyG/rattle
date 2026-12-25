@@ -206,6 +206,6 @@ Most of this is not our work. Of the 96 that work, 81 came with Rattle, which An
 |---|---|---|---|---|
 | Programs for Linux on x86-64 | works | [`run-proved-crate`](../../guizo/toolchain/try.sh) | Guizo | The record of the run names the systems that it was tried on. |
 | AnTT, the checker, on Linux on ARM64 | partly | [TESTING.md](../../guizo/docs/TESTING.md) | Guizo | The checker builds there, checks its library, and passes all of its tests. The compiler does not go there. |
-| AnTT, the checker, on macOS | partly | [ANTT_ON_A_MAC.md](../../guizo/docs/ANTT_ON_A_MAC.md) | Guizo | On Apple silicon it builds, checks its library and refuses a false statement. Most of its tests have not run there yet. The compiler does not go there. |
+| AnTT, the checker, on macOS | partly | [ANTT_ON_A_MAC.md](../../guizo/docs/ANTT_ON_A_MAC.md) | Guizo | On Apple silicon it builds, checks its library and refuses a false statement. Most of its tests passed there, 47 failed, and some have not run there yet. The compiler does not go there. |
 | Programs for ARM64 | not yet | [what says so](../../guizo/docs/GUARANTEES.md), [issue 27](https://github.com/cfigueiroa/guizo/issues/27) | | |
 | Programs for Windows | not yet | [what says so](../../guizo/docs/KNOWN_LIMITATIONS.md) | | The repository checks out there. The compiler does not run there. |
