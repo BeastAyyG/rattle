@@ -41,7 +41,7 @@ The lines of code of the parts above, counted in this tree, without comments and
 | The borrow checker | No | 82 | 25,216 |
 | What writes the proofs | No | 487 | 109,114 |
 | The backend, which has a theorem | No | 1,663 | 347,469 |
-| All that is trusted here | | 2,894 | 851,532 |
+| All that is trusted here | | 2,894 | 851,605 |
 <!-- End of what is written. -->
 
 Read the sum with care:
