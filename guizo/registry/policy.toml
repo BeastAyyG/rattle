@@ -1273,12 +1273,12 @@ reason = "The proved kernel runs on macOS too. By noler-projects, of Open Rattle
 [[divergence]]
 path = "antt/kernels/proved/store/src/raw.rs"
 kind = "modified"
-reason = "The proved kernel asks macOS for its memory with the numbers of macOS. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0, without its part for Windows."
+reason = "The proved kernel asks macOS for its memory with the numbers of macOS. Where macOS gives no fresh pages the process ends, which is the fork's own part. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0, without its part for Windows."
 
 [[divergence]]
 path = "antt/kernels/proved/store/src/raw/tests.rs"
 kind = "modified"
-reason = "A test that what a reset gives back reads as zero. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0."
+reason = "A test that what a reset gives back reads as zero, and the fork's own test that the process ends where macOS gives no fresh pages. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0."
 
 [[divergence]]
 path = "antt/kernels/proved/store/src/life/tests.rs"
