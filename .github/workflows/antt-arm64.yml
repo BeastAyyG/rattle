@@ -112,7 +112,7 @@ jobs:
         system: [macos, linux]
         # What each part asks for stands in the step that runs the tests.
         part: [elaborator, incremental, command-1, command-2, rest]
-    runs-on: ${{ matrix.system == 'macos' && 'macos-latest' || 'ubuntu-24.04-arm' }}
+    runs-on: ${{ matrix.system == 'macos' && 'macos-26' || 'ubuntu-24.04-arm' }}
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -174,7 +174,7 @@ jobs:
       fail-fast: false
       matrix:
         system: [macos, linux]
-    runs-on: ${{ matrix.system == 'macos' && 'macos-latest' || 'ubuntu-24.04-arm' }}
+    runs-on: ${{ matrix.system == 'macos' && 'macos-26' || 'ubuntu-24.04-arm' }}
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
