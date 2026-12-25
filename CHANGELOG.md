@@ -11,6 +11,13 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 - The checker AnTT can be built on a Mac with Apple silicon and on Linux on ARM64, and [a page](guizo/docs/ANTT_ON_A_MAC.md) says how. A workflow asks for it on Linux on each change of the checker, and on macOS by hand. [TESTING.md](guizo/docs/TESTING.md#antt-on-arm64) says what it has shown: all tests pass on Linux on ARM64, and on macOS some failed and some are not measured yet. The proved kernel runs on macOS too. The changes for this are by noler-projects, Liam Harris and Alec Fritsch, of [Open Rattle](https://github.com/openrattleorg/rattle), and [policy.toml](guizo/registry/policy.toml) names the commit of each. The compiler still runs on x86-64 Linux alone.
 - An async runtime on one thread, `runtime`: tasks that wait for a clock, for TCP and UDP sockets and for each other, with `select!` for futures of different kinds. It comes from Open Rattle, where noler-projects, willchristophersander, AlxcBTW and Alec Fritsch wrote it. The UDP sockets and `select!` are ours. It is tested and not proved, but for its queue of tasks. With this compiler, a task that panics ends the whole program ([page](guizo/stack/runtime/README.md)).
 
+### Changed
+
+- Three more faults that the base lists itself are corrected, 64 in all. All three are about what a step of the compiler says of its files, and each has a test that fails without its correction. AlxcBTW, of the Rattle Foundation, wrote the corrections. The compiler to download does not have them yet. In short:
+  - A step reads each file again before it answers. A file that was saved while the step ran is named, and the step gives no answer.
+  - The theorem of a library, proved by hand, is refused without `--then-typing`, the word that promises the later step on which it rests. The rules for Bazel give it.
+  - The list of axioms beside a program begins with the length of the program and two sums of its bytes, so it no longer passes for the list of another program.
+
 ## 0.1.0-alpha.4, of 2026-12-25
 
 The fourth compiler to download, with twelve more corrections, 61 in all.
