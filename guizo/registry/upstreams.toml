@@ -759,7 +759,7 @@ priority = "P1"
 cadence = "monthly"
 classification = "VERIFIED"
 last_checked = "2026-12-25"
-notes = "guizo/ci/outside-tests.sh runs its TwinRattle on the published compiler, and guizo/tools/guizo_tools/outside_tests.py adapts three of its functions."
+notes = "guizo/ci/outside-tests.sh runs the script faults.py of its TwinRattle on the published compiler, and guizo/tools/guizo_tools/outside_tests.py reads what it wrote."
 
 [[upstream]]
 id = "rattle-specgap"
