@@ -132,6 +132,25 @@ fn what_a_reset_gives_back_reads_as_zero() {
     }
 }
 
+/// Pages that macOS does not give afresh may hold what a past task wrote, so the process ends and gives no verdict.
+#[cfg(all(target_os = "macos", not(miri)))]
+#[test]
+fn pages_that_are_not_given_afresh_end_the_process() {
+    use std::os::unix::process::ExitStatusExt;
+    if std::env::var_os("REFUSED").is_some() {
+        // SAFETY: the address is no multiple of a page, so the system refuses the call and maps nothing.
+        unsafe { madvise(1, 1 << 14, 4) };
+        return;
+    }
+    let ended = std::process::Command::new(std::env::current_exe().unwrap())
+        .args(["--exact", "raw::tests::pages_that_are_not_given_afresh_end_the_process"])
+        .env("REFUSED", "1")
+        .output()
+        .unwrap();
+    // (6: SIGABRT)
+    assert_eq!(ended.status.signal(), Some(6), "{ended:?}");
+}
+
 #[test]
 fn a_short_link_reaches_what_age_promises_and_holds_nothing_else() {
     let (mut a, _) = arena(true);

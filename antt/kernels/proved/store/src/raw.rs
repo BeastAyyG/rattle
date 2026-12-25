@@ -68,7 +68,8 @@ unsafe extern "C" {
 use macos::{madvise, mmap, munmap};
 
 /// macOS has these three, with numbers of its own, and its MADV_DONTNEED may leave the bytes as they were.
-/// A cell that a past task wrote must read as zero, or it could serve a new task's key, so those pages are mapped afresh.
+/// A cell that a past task wrote must read as zero, or it could serve a new task's key, so those pages are mapped afresh,
+/// and where macOS refuses that the process ends.
 #[cfg(all(target_os = "macos", not(miri)))]
 mod macos {
     unsafe extern "C" {
@@ -100,7 +101,12 @@ mod macos {
         // SAFETY: the range is within the caller's mapping, which it replaces in place, and the caller reads none of it
         // until it is written.
         let made = unsafe { system_mmap(at, len, 3, PRIVATE_ANON | FIXED, -1, 0) };
-        -i32::from(made != at)
+        if made != at {
+            // What lies there may be what a past task wrote, and no caller asks whether this went well. So the process ends,
+            // with no verdict. (Not by an unwinding, which a caller could catch and then use the heap again.)
+            std::process::abort();
+        }
+        0
     }
 }
 
