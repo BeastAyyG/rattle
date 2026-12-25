@@ -191,6 +191,16 @@ On 2026-12-25 it ran with five corrections more, those of items 1451, 1452 and 3
 
 Later that day it ran with the corrections of the language server and of the command line too (MEASURED, one run, [run 51762147114](https://github.com/cfigueiroa/guizo/actions/runs/51762147114), [record](../measurements/antt-suite-run-51762147114.json)): 340 programs of tests, 9,841 tests passed, none failed and 60 were ignored.
 
+### AnTT on ARM64
+
+The workflow `antt-arm64` asks for the checker on two systems whose processor is ARM64: macOS with Apple silicon, and Linux. A change under `antt` starts it. On each system one job builds `antt` and `antt-core`, checks the standard library, asks the proved kernel about it once more, and has a false statement refused. It keeps the two programs as an artifact of the run. Five more jobs run the tests of the workspace, in parts, because in one piece they take more than two hours. One more takes out each change that the fork made for that system and asks for the tests that must then fail. Those changes are not in [corrections.toml](../registry/corrections.toml), because the workflow `corrections` runs on Linux on x86-64, where nothing fails without them. [policy.toml](../registry/policy.toml) says where each came from.
+
+**Linux on ARM64, on 2026-12-25.** Without any change the checker built, checked the library and passed its tests, but for one (MEASURED, one run, [run 51823725647](https://github.com/cfigueiroa/guizo/actions/runs/51823725647)): the test of the stack of the natives measured a frame of 100,000 bytes as 99,984. With the change of that test everything passed (MEASURED, one run, [run 51829030964](https://github.com/cfigueiroa/guizo/actions/runs/51829030964)): 340 programs of tests, 9,843 tests passed, none failed and 60 were ignored, and the library's 85 modules with 2,178 declarations were checked in 1.33 seconds. With the change taken out again the test failed, as it has to. One test of the record above does not exist there, because it is about instructions that only x86-64 has. Three are new, and came with the changes.
+
+**macOS, on 2026-12-25.** The forge has few machines with macOS. It cancelled most of the jobs that asked for one, after about 20 minutes in the line, with the words "The job was not acquired by Runner of type hosted even after multiple attempts". One job got one (MEASURED, one run, [run 51825961074](https://github.com/cfigueiroa/guizo/actions/runs/51825961074), the job `build (macos-26)`): on macOS 26.7.3 with Apple M1, the checker was built in 1,701 seconds, checked the library's 85 modules with 2,178 declarations in 1.46 seconds, and refused the false statement, and the proved kernel passed the library. The run as a whole is red, for the other jobs. The tests have not been seen to pass on macOS yet, and no job has yet shown there what fails without each change.
+
+[ANTT_ON_A_MAC.md](ANTT_ON_A_MAC.md) says how to build and use the checker on a Mac.
+
 ## What runs when the site changes
 
 The workflow `site` builds the pages of [guizo/site](../site/README.md), and stops when one of these does not hold:
