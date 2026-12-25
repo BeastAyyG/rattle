@@ -1317,7 +1317,7 @@ name = "AnTT, the checker, on macOS"
 state = "partly"
 origin = "guizo"
 file = "guizo/docs/ANTT_ON_A_MAC.md"
-shows = "Most of the tests have not been measured there yet."
+shows = "Not all of the tests have passed there yet."
 note = "On Apple silicon it builds, checks its library and refuses a false statement. Most of its tests have not run there yet. The compiler does not go there."
 
 [[feature]]
