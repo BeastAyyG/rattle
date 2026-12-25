@@ -1,3 +1,4 @@
+<!-- Modified by the Guizo project: the proved kernel runs on macOS too. -->
 # `antt-core`: a checker with no elaborator
 
 `antt-core` has the proved kernel (`kernels/proved`, `kernel/proved.md`) check finished items again, from an empty kernel, and prints what a theorem states and rests on.

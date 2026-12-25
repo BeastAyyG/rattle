@@ -1,3 +1,4 @@
+<!-- Modified by the Guizo project: the proved kernel runs on macOS too. -->
 # antt-proved
 
 `kernels/proved` and the three crates below it are the second kernel behind the wire (`wire.md`). `antt-core` runs it, and a build by `tools/cfg/recheck.toml` asks it after each yes of `antt-judge`.
