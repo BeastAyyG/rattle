@@ -4,7 +4,7 @@ Guizo is a young fork of Rattle, and a change from you is welcome, whether you w
 
 ## The shortest way in
 
-If you know Rust, write [an everyday program](guizo/everyday/README.md): 30 to 300 lines of ordinary Rust that do something you like. It takes a browser, and nothing to install: a machine with both compilers [opens there too](guizo/everyday/README.md#try-it-with-both-compilers-first). The checks build it with `rustc` and with Guizo, and it stands on [the page of the programs](https://guizo-lang.org/programs/) with your name. If Guizo refuses it, you found a fault, and that is worth as much.
+If you know Rust, write [an everyday program](guizo/everyday/README.md): 30 to 300 lines of ordinary Rust that do something you like. It takes a browser, and nothing to install: a machine with both compilers [opens there too](guizo/everyday/README.md#add-yours). The checks build it with `rustc` and with Guizo, and it stands on [the page of the programs](https://guizo-lang.org/programs/) with your name. If Guizo refuses it, you found a fault, and that is worth as much.
 
 ## Your first pull request
 
@@ -33,7 +33,7 @@ If you know Rust, write [an everyday program](guizo/everyday/README.md): 30 to 3
    python3 guizo/tools/run.py check
    ```
 
-5. **Push it, and open the pull request into `main`.** Put the last line of the checks in it. A person starts the public checks and reads the change. If something has to be different, you are told what and why.
+5. **Push it, and open the pull request into `main`.** Put the last line of the checks in it. A person starts the public checks, which can take some hours, and reads the change. If something has to be different, you are told what and why.
 
    ```sh
    git push mine my-change
