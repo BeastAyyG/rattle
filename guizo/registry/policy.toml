@@ -1509,3 +1509,13 @@ reason = "Pull request 205 of this repository, by 4lxn, who first proposed it up
 path = "rattle/bootstrap/antt.sh"
 kind = "added"
 reason = "Pull request 205 of this repository, by 4lxn, who first proposed it upstream as pull request 252: the checker comes out with the same bytes from any folder, and a script builds it alone."
+
+[[divergence]]
+paths = [
+  "rattle/compiler/backend/codegen/quick/src/sweep/sets.rt",
+  "rattle/compiler/resolve/src/attributes.rt",
+  "rattle/compiler/resolve/tests/src/errors.rt",
+  "rattle/compiler/types/src/well_formed/view.rt",
+]
+kind = "modified"
+reason = "Correction inline-words of guizo/registry/corrections.toml: a malformed or repeated `#[inline]` is refused."
