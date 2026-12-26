@@ -998,7 +998,7 @@ reason = "Correction 1517 of guizo/registry/corrections.toml: a refusal quotes n
 [[divergence]]
 path = "antt/crates/antt-elab/src/tests/modules.rs"
 kind = "modified"
-reason = "Correction 1517 of guizo/registry/corrections.toml: its tests. A test of the stack asks a term of 12,000 calls, since one of 8,000 found room with the corrections of 2026-12-24. That change is by Bayram Eker, of Open Rattle: commit 33187e45788bed55a963420916a22c3daad84057 of https://github.com/openrattleorg/rattle, Apache-2.0, with nothing changed."
+reason = "Correction 1517 of guizo/registry/corrections.toml: its tests. A test of the stack asks a term of 12,000 calls, since one of 8,000 found room with the corrections of 2026-12-24. That change is by Bayram Eker, of Open Rattle: commit 33187e45788bed55a963420916a22c3daad84057 of https://github.com/openrattleorg/rattle, Apache-2.0, with nothing changed. A test knows that macOS refuses a name that is not UTF-8. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/3ea8accd70b6b1597a256b99a5b740975f734db6."
 
 [[divergence]]
 path = "antt/crates/antt-text/tests/numeral_level_param.rs"
@@ -1161,7 +1161,7 @@ reason = "Correction refused-frames of guizo/registry/corrections.toml: its test
 [[divergence]]
 path = "antt/crates/antt-elab/src/artifact.rs"
 kind = "modified"
-reason = "Correction 1452 of guizo/registry/corrections.toml: a number past 32 bits that an interface gives for what a module takes is refused."
+reason = "Correction 1452 of guizo/registry/corrections.toml: a number past 32 bits that an interface gives for what a module takes is refused. On macOS antt reads its build id from the executable, and the test of its stamp runs there. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/25eb9802228a50e55a5ec7b6c84cf3ea62b0e435. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/3ea8accd70b6b1597a256b99a5b740975f734db6."
 
 [[divergence]]
 path = "antt/crates/antt-lsp/src/position.rs"
@@ -1252,6 +1252,106 @@ kind = "added"
 reason = "Correction constant-values of guizo/registry/corrections.toml: its tests."
 
 [[divergence]]
+path = "antt/crates/antt-elab/Cargo.toml"
+kind = "modified"
+reason = "On macOS antt reads its build id through antt-process-sys. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/25eb9802228a50e55a5ec7b6c84cf3ea62b0e435."
+
+[[divergence]]
+path = "antt/Cargo.lock"
+kind = "modified"
+reason = "The dependency of antt-elab on antt-process-sys, on macOS. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/25eb9802228a50e55a5ec7b6c84cf3ea62b0e435."
+
+[[divergence]]
+path = "antt/crates/antt-elab/build.rs"
+kind = "modified"
+reason = "What antt-elab depends on for macOS alone counts in the stamp of its sources there alone. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/25eb9802228a50e55a5ec7b6c84cf3ea62b0e435."
+
+[[divergence]]
+path = "antt/crates/antt-process-sys/src/lib.rs"
+kind = "modified"
+reason = "The load commands of the running executable on macOS, where the build id stands. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/25eb9802228a50e55a5ec7b6c84cf3ea62b0e435."
+
+[[divergence]]
+path = "antt/crates/antt-core/src/lib.rs"
+kind = "modified"
+reason = "The proved kernel runs on macOS too. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0, without its part for Windows."
+
+[[divergence]]
+path = "antt/kernels/proved/store/src/raw.rs"
+kind = "modified"
+reason = "The proved kernel asks macOS for its memory with the numbers of macOS. Where macOS gives no fresh pages the process ends, which is the fork's own part. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0, without its part for Windows."
+
+[[divergence]]
+path = "antt/kernels/proved/store/src/raw/tests.rs"
+kind = "modified"
+reason = "A test that what a reset gives back reads as zero, and the fork's own test that the process ends where macOS gives no fresh pages. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0."
+
+[[divergence]]
+path = "antt/kernels/proved/store/src/life/tests.rs"
+kind = "modified"
+reason = "A test that needs `ulimit` runs on Linux alone. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0, without its part for Windows."
+
+[[divergence]]
+path = "antt/kernels/proved/tests/ulimit.rs"
+kind = "modified"
+reason = "These tests need `ulimit` and /proc, and run on Linux alone. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0."
+
+[[divergence]]
+path = "antt/crates/antt-core/tests/core/shown.rs"
+kind = "modified"
+reason = "A test that needs /dev/full runs on Linux alone. By noler-projects and Liam Harris, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/d87f0651d8d1edad13fdc68d9d1b777f5f1cf59d, https://github.com/openrattleorg/rattle/commit/3f21fcff6ff42dc0c9561ce190685e9c88e9ccc2 and https://github.com/openrattleorg/rattle/commit/33df4a34c4112e5211842d828ab43862f62c3c26."
+
+[[divergence]]
+path = "antt/crates/antt/tests/cli_cache_on_trust.rs"
+kind = "modified"
+reason = "What needs /dev/full is a test of its own, on Linux alone. By noler-projects and Liam Harris, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/d87f0651d8d1edad13fdc68d9d1b777f5f1cf59d, https://github.com/openrattleorg/rattle/commit/3f21fcff6ff42dc0c9561ce190685e9c88e9ccc2 and https://github.com/openrattleorg/rattle/commit/33df4a34c4112e5211842d828ab43862f62c3c26."
+
+[[divergence]]
+path = "antt/crates/antt/tests/cli_streams_that_cannot_be_written.rs"
+kind = "modified"
+reason = "The device /dev/full is asked where the system has it. By noler-projects and Liam Harris, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/d87f0651d8d1edad13fdc68d9d1b777f5f1cf59d, https://github.com/openrattleorg/rattle/commit/3f21fcff6ff42dc0c9561ce190685e9c88e9ccc2 and https://github.com/openrattleorg/rattle/commit/33df4a34c4112e5211842d828ab43862f62c3c26."
+
+[[divergence]]
+path = "antt/crates/antt/tests/cli_no_huge_pages.rs"
+kind = "modified"
+reason = "The test reads /proc, and runs on Linux alone. By Alec Fritsch, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/29d7275aad2bc41026b10b703060b37a5cc561d2, one line of it."
+
+[[divergence]]
+path = "antt/crates/antt-elab/src/tests/the_walk/a_child_and_an_item.rs"
+kind = "modified"
+reason = "The test knows a file system that ignores the case of names. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/3ea8accd70b6b1597a256b99a5b740975f734db6."
+
+[[divergence]]
+path = "antt/crates/antt-elab/src/tests/the_walk/behind_a_row.rs"
+kind = "modified"
+reason = "The test has no two files whose names differ in case alone. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/3ea8accd70b6b1597a256b99a5b740975f734db6."
+
+[[divergence]]
+path = "antt/crates/antt-export/tests/command.rs"
+kind = "modified"
+reason = "Two tests that need `ulimit -v` do not run on macOS. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/695d8900137157c6bb4e9cd93c5965f8937c4744, its part of this file, without what it says of Windows."
+
+[[divergence]]
+path = "antt/crates/antt-native/tests/nat_fits_the_stack_margin.rs"
+kind = "modified"
+reason = "The stack is measured from a fixed frame, because on ARM64 the test failed. By noler-projects, of Open Rattle, Apache-2.0: https://github.com/openrattleorg/rattle/commit/8938f3e56a7d60a11aa7c9487c39317e629eceec."
+
+[[divergence]]
+path = "antt/docs/core-checker.md"
+kind = "modified"
+reason = "The page says that the proved kernel runs on macOS too, as it does with the change of https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0."
+
+[[divergence]]
+path = "antt/docs/kernel/proved.md"
+kind = "modified"
+reason = "The page says that the proved kernel runs on macOS too, as it does with the change of https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0."
+
+[[divergence]]
+path = "antt/crates/antt-core/tests/common/mod.rs"
+kind = "modified"
+reason = "The tests run antt-core without `timeout` on macOS, which has no such program. The form is that of Alec Fritsch, of Open Rattle, Apache-2.0, who did it for Windows: https://github.com/openrattleorg/rattle/commit/f08ccba6adf17f03ffa7255afff2d3bed4e24732."
+
+[[divergence]]
 path = "rattle/tests/prover/axioms/classical/listed.sh"
 kind = "added"
 reason = "Correction axiom-lists of guizo/registry/corrections.toml: its tests."
@@ -1338,6 +1438,30 @@ reason = "Correction untyped-theorems of guizo/registry/corrections.toml: tests 
 path = "rattle/compiler/cli/rattle/src/proofs.rt"
 kind = "modified"
 reason = "Correction untyped-theorems of guizo/registry/corrections.toml: the theorem of a library asks for `--then-typing`. Correction axiom-lists of guizo/registry/corrections.toml: a list of axioms names its executable."
+
+[[divergence]]
+paths = [
+  "rattle/tests/first_programs/README.md",
+  "rattle/tests/first_programs/shape_report/expected.txt",
+  "rattle/tests/first_programs/shape_report/src/main.rt",
+]
+kind = "modified"
+reason = "Pull request 208 of this repository, by JehadurRE, who first proposed it upstream as pull request 1648: the example shape_report computes the area of a needle triangle without losing it."
+
+[[divergence]]
+paths = [
+  "antt/README.md",
+  "rattle/bootstrap.sh",
+  "rattle/bootstrap/for-musl.sh",
+  "rattle/bootstrap/steps.sh",
+]
+kind = "modified"
+reason = "Pull request 205 of this repository, by 4lxn, who first proposed it upstream as pull request 252: the checker comes out with the same bytes from any folder, and a script builds it alone."
+
+[[divergence]]
+path = "rattle/bootstrap/antt.sh"
+kind = "added"
+reason = "Pull request 205 of this repository, by 4lxn, who first proposed it upstream as pull request 252: the checker comes out with the same bytes from any folder, and a script builds it alone."
 
 [[divergence]]
 paths = [

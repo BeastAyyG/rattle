@@ -93,7 +93,7 @@ A row counts as working only when a test in this repository uses it and passed i
 | [**The command `guizo`**](../guizo/docs/FEATURES.md#the-command-guizo) | `new`, `check`, `prove`, `run` and `test` | Crates from crates.io | 7 of 8 |
 | [**Tools**](../guizo/docs/FEATURES.md#tools) | Errors that point at the line, a formatter, an interpreter | Line numbers in a debugger | 8 of 10 |
 | [**Libraries for programs**](../guizo/docs/FEATURES.md#libraries-for-programs) | JSON, CSV, TOML, dates, gzip, a small database, regular expressions, SHA-256 | A web server, an interface on a screen | 13 of 17 |
-| [**Systems**](../guizo/docs/FEATURES.md#systems) | Linux on x86-64 with AVX2 | macOS, Windows, ARM64 | 1 of 5 |
+| [**Systems**](../guizo/docs/FEATURES.md#systems) | Linux on x86-64 with AVX2. The checker alone also on ARM64: on Linux, and in part on macOS | Windows, and programs for ARM64 and macOS | 1 of 5 |
 
 ## Why not plain Rattle?
 
