@@ -36,7 +36,9 @@ jobs:
           persist-credentials: false
       - name: Open the machine
         run: npx --yes "$CLI" up --workspace-folder .
+      - name: Leave it what the smallest machine of the forge has
+        run: docker update --cpus 2 --memory 8g --memory-swap 8g "$(docker ps --quiet)"
       - name: Build a program in it with both compilers
         run: >-
           npx --yes "$CLI" exec --workspace-folder . bash -c
-          'rustc --version && python3 --version && free -h && python3 guizo/tools/run.py everyday --guizo "$(command -v guizo)" text_table'
+          'rustc --version && python3 --version && nproc && cat /sys/fs/cgroup/memory.max /sys/fs/cgroup/cpu.max && python3 guizo/tools/run.py everyday --guizo "$(command -v guizo)" && cat /sys/fs/cgroup/memory.peak'

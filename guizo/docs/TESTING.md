@@ -296,7 +296,7 @@ The workflow `advisories` asks <https://osv.dev> which published security adviso
 
 `python3 guizo/tools/run.py everyday` is the tool, and `guizo/tools/tests/test_everyday.py` tests it with stand-ins for the compilers.
 
-`.devcontainer/devcontainer.json` describes a machine that opens in the browser, with both compilers on it. The workflow `devcontainer` opens it as the forge would, when it or the published compiler changes, and builds one of the programs there.
+`.devcontainer/devcontainer.json` describes a machine that opens in the browser, with both compilers on it. The workflow `devcontainer` opens it as the forge would, when it or the published compiler changes, gives it two processors and 8 GB of memory, which is the smallest that the forge has, and builds the programs there.
 
 ## What runs each week from the tests of other projects
 
