@@ -46,6 +46,8 @@ from wording import FORGE, Unfit, day, file_link, load, painted, prose, run_link
 ADDRESS = "https://guizo-lang.org/"
 BASE_COMMIT = "3237c1496bb7566637d2bacf51c67d8c984d4e56"
 UPSTREAM = "https://github.com/anthropics/rattle"
+# What each page of a preview says first. preview.py builds one.
+PREVIEW = "This is a preview, and not the site. The two checkers do not answer here, and what is said of them is invented."
 
 
 # What the pages say, and where it comes from
@@ -238,13 +240,21 @@ def printed(text: str) -> str:
     return re.sub(r"(computed as far as they go, the two types are .*)", r"<b>\1</b>", escape(text, quote=False))
 
 
+def fault_row(number: int, it: dict, page: str = "", more: str = "") -> str:
+    """A fault in a list, with its number among all of them and a link to it on the page of the faults."""
+    return f'<li value="{number}"><a href="{page}#{it["id"]}">{typeset(it["name"])}</a>{more}</li>'
+
+
 def fault_rows(listed: list[dict]) -> str:
-    """The faults that the first page names, each with its number among all of them."""
+    """The faults that the first page names."""
     return "\n".join(
-        f'<li value="{number}"><a href="faults/#{it["id"]}">{typeset(it["name"])}</a> <span>{typeset(it["where"])}</span></li>'
-        for number, it in enumerate(listed, 1)
-        if it.get("home")
+        fault_row(number, it, "faults/", f' <span>{typeset(it["where"])}</span>') for number, it in enumerate(listed, 1) if it.get("home")
     )
+
+
+def fault_names(listed: list[dict]) -> str:
+    """All faults by name, for the list at the head of their own page."""
+    return "\n".join(fault_row(number, it) for number, it in enumerate(listed, 1))
 
 
 def fault_entries(listed: list[dict]) -> str:
@@ -361,7 +371,7 @@ def security_contact(day_built: str) -> str:
     return "".join(f"{field}: {value}\n" for field, value in lines)
 
 
-def build(output: Path, checkers: Checkers, answers: dict, commit: str, run: str, day_built: str) -> None:
+def build(output: Path, checkers: Checkers, answers: dict, commit: str, run: str, day_built: str, preview: bool = False) -> None:
     corrected, proved = faults(), evidence()
     # A segment leads to the oldest of its faults, which is the first of them on the page.
     segments = [(group[0]["id"], "; ".join(it["name"] for it in group)) for group in woodcut.segments(corrected)]
@@ -386,6 +396,7 @@ def build(output: Path, checkers: Checkers, answers: dict, commit: str, run: str
         "answers_day": day(answers["date"]),
         "rattle_still": woodcut.rattle([("", "")] * len(segments), "The rattle"),
         "fault_rows": fault_rows(corrected),
+        "fault_names": fault_names(corrected),
         "fault_entries": fault_entries(corrected),
         "tests_alone": "\n".join(f"<p>{prose(it['text'])}</p>" for it in tests_alone()),
         "claims_home": claims([it for it in proved if it.get("home")], 3),
@@ -442,7 +453,8 @@ def build(output: Path, checkers: Checkers, answers: dict, commit: str, run: str
                 "paper": about["paper"],
                 "menu": menu,
                 "canonical": ADDRESS + place.removesuffix("index.html"),
-                "robots": '<meta name="robots" content="noindex">' if about.get("index") == "no" else "",
+                "robots": '<meta name="robots" content="noindex">' if preview or about.get("index") == "no" else "",
+                "preview": f'<p class="preview" role="note">{PREVIEW}</p>\n' if preview else "",
                 "script": "".join(f'<script type="module" src="{up}js/{it}"></script>' for it in about.get("script", "").split()),
                 "body": fill(body, own, source),
             },

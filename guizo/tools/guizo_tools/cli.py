@@ -493,7 +493,11 @@ def cmd_watch(args: argparse.Namespace) -> int:
     if transport is None:
         return 2
     stamp = datetime.datetime.now(datetime.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
-    new = watch.snapshot(entries, transport, stamp)
+    try:
+        new = watch.snapshot(entries, transport, stamp)
+    except (OSError, ValueError, RuntimeError) as error:
+        _fail("watch", [str(error)])
+        return 2
     previous = args.root / args.previous
     old = json.loads(previous.read_text(encoding="utf-8")) if previous.is_file() else None
     events = watch.diff(entries, old, new)
