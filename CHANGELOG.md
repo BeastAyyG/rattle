@@ -4,6 +4,10 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ## Unreleased
 
+## 0.1.0-alpha.5, of 2026-12-25
+
+The fifth compiler to download, with three more corrections, 64 in all, and with `guizo test`.
+
 ### Added
 
 - Thirteen libraries for programs, in ordinary Rust: JSON, CSV, TOML, dates, compression, HTTP/1.1, HTTP/2 and WebSocket without the sockets, a small database, web pages with their parts and charts, and a search for panics in a source. They are tested, not proved. All of them are the work of the contributors of [Open Rattle](https://github.com/openrattleorg/rattle), and the page names who wrote each. The workflow `stack` builds them with the compiler to download and with `rustc`, and compares their tests ([page](guizo/stack/README.md)).
@@ -14,10 +18,14 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ### Changed
 
-- Three more faults that the base lists itself are corrected, 64 in all. All three are about what a step of the compiler says of its files, and each has a test that fails without its correction. AlxcBTW, of the Rattle Foundation, wrote the corrections. The compiler to download does not have them yet. In short:
+- Three more faults that the base lists itself are corrected, 64 in all. All three are about what a step of the compiler says of its files, and each has a test that fails without its correction. AlxcBTW, of the Rattle Foundation, wrote the corrections. In short:
   - A step reads each file again before it answers. A file that was saved while the step ran is named, and the step gives no answer.
   - The theorem of a library, proved by hand, is refused without `--then-typing`, the word that promises the later step on which it rests. The rules for Bazel give it.
   - The list of axioms beside a program begins with the length of the program and two sums of its bytes, so it no longer passes for the list of another program.
+
+### Fixed
+
+- The compiler of this version was built twice, by two runs, with the same bytes ([record](guizo/measurements/compiler-correction-run-51846458769.json)). It has not been built from nothing.
 
 ## 0.1.0-alpha.4, of 2026-12-25
 

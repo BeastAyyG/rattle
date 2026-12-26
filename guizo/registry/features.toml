@@ -67,7 +67,7 @@ missing = "A proof for every safe program, and time"
 [[area]]
 id = "command"
 name = "The command `guizo`"
-there = "`new`, `check`, `prove` and `run`. The version after `v0.1.0-alpha.4` has `test` too"
+there = "`new`, `check`, `prove`, `run` and `test`"
 missing = "Crates from crates.io"
 
 [[area]]
@@ -1115,7 +1115,7 @@ run = "cargo"
 test = "test"
 file = "guizo/cargo/cargo-guizo"
 shows = "def run_own_tests("
-note = "It comes with the version after v0.1.0-alpha.4, and works with that one from a clone of the repository. A test proves nothing."
+note = "A test proves nothing."
 
 [[feature]]
 area = "command"
@@ -1126,7 +1126,7 @@ run = "cargo"
 test = "run-with-package"
 file = "guizo/cargo/cargo-guizo"
 shows = "def cmd_add("
-note = "Packages come from a folder, an archive or a git repository, and there is a lock file. Nothing comes from crates.io. `cargo-guizo` comes with the version after v0.1.0-alpha.4."
+note = "Packages come from a folder, an archive or a git repository, and there is a lock file. Nothing comes from crates.io. The command is `cargo-guizo`."
 
 # Tools
 
