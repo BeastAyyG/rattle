@@ -1150,3 +1150,32 @@ commit = "6b040101b22f4a6202fb06eee2f7065f1eb5fae2"
 asks = "bazel"
 tests = "//tests/prover/axioms/classical:listed_test"
 fails = ["//tests/prover/axioms/classical:listed_test the list of axioms does not name its executable"]
+
+[[correction]]
+id = "process-command"
+fault = "Issue 157 of this repository: no program could start another one."
+title = "No program could start another"
+part = "The library, and the part of the compiler that links"
+base = "The library had no `Command`, so a program that runs `git` or a shell did not build. The base leaves `fork` and `execve` out of its model of Linux on purpose, since its theorem is about one process."
+here = "`std::process::Command` starts a program, and its test prints what the `std` of Rust prints. No proof covers it. So it takes a build with `--unproved`, and a build that asks for a verdict refuses the program and says why."
+credit = "The correction and its tests are by AlxcBTW, with a part by Justin Leitgeb, in the Rattle Foundation's repository."
+author = "AlxcBTW"
+from = [
+  "https://github.com/rattle-foundation/rattle/commit/5af1825b57a624d4e40808028a68f3f82aabf805",
+  "https://github.com/rattle-foundation/rattle/commit/738a87d8d794311f97247ea42fbcab761c664527",
+  "https://github.com/rattle-foundation/rattle/commit/98d42dc2ba0210b7782d68dadeffe36e2a8ef1cb",
+  "https://github.com/rattle-foundation/rattle/commit/bafb06196094afd72203184bce833b2e6fa8bea8",
+  "https://github.com/rattle-foundation/rattle/commit/41893afd245de58593f12c62be05a1e14e1b9751",
+  "https://github.com/rattle-foundation/rattle/commit/40a57ea2ab28330f2b3af53f0e91d3257828302d",
+]
+patch_ids = ["1ac427f2f10f30f024d3535c2a635c1ab9fb0a57", "51c914d4f501c89eda71e3138ababf542b2c32eb", "4f110dbd36863024a5125704a532b482a677605a", "4c1136c77791db98ca88ac48f0c7618a0222ce80", "99681c282263ee42d2d2e0ebc4d84c06946b1d21", "a8843087109e7d7e2dcf2c4d5b718735c49c9fb8"]
+changed = "Without the files for Windows, which this repository has no library for."
+commit = "da07fc37279c41d2cc309cb20e12afede36ac1f4"
+asks = "bazel"
+tests = "//library/std/tests/system/commands:commands_test //library/std/tests/system/process:process_test //tests/unproved/outside_calls:outside_calls_test //tests/ffi/failed_start:failed_start_test"
+fails = [
+  "//library/std/tests/system/commands:commands_test `Command`",
+  "//library/std/tests/system/process:process_test `Command`",
+  "//tests/unproved/outside_calls:outside_calls_test `unproved`",
+  "//tests/ffi/failed_start:failed_start_test `Command`",
+]
