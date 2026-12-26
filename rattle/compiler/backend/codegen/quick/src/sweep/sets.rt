@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction inline-words of guizo/registry/corrections.toml.
 
 //! Sets of variables: those that are live here, and a row for each label. Few are live at once, so a row lists only
 //! its words that have a bit.

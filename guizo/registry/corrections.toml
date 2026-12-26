@@ -1150,3 +1150,19 @@ commit = "6b040101b22f4a6202fb06eee2f7065f1eb5fae2"
 asks = "bazel"
 tests = "//tests/prover/axioms/classical:listed_test"
 fails = ["//tests/prover/axioms/classical:listed_test the list of axioms does not name its executable"]
+
+[[correction]]
+id = "inline-words"
+fault = "Upstream issue 86, reported by jimicze, and upstream pull request 96."
+title = "A wrong hint that nobody was told of"
+part = "The compiler, where it reads attributes"
+base = "`#[inline(always::junk)]` and `#[inline(always, never)]` passed, and of two such lines on one function the last won without a word."
+here = "The attribute stands once, alone or with `always` or `never`, and all else is refused. Two functions of the compiler itself had it twice."
+credit = "Reported by jimicze. The correction and its tests are by anudeep2710, who brought them here."
+author = "anudeep2710"
+from = []
+patch_ids = []
+commit = "186bdcf089910c21411a558b52c96299723fdca6"
+asks = "bazel"
+tests = "//compiler/resolve/tests:resolve_tests_run"
+fails = ["//compiler/resolve/tests:resolve_tests_run FAILED  resolve_tests::errors::attributes: panicked"]

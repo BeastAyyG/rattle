@@ -4,6 +4,10 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ## Unreleased
 
+### Fixed
+
+- The compiler refuses an `#[inline]` that is malformed or that a function has twice. By anudeep2710, in [pull request 210](https://github.com/cfigueiroa/guizo/pull/210).
+
 ## 0.1.0-alpha.5, of 2026-12-25
 
 The fifth compiler to download, with three more corrections, 64 in all, and with `guizo test`.
