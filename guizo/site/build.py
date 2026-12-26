@@ -46,6 +46,8 @@ from wording import FORGE, Unfit, day, file_link, load, painted, prose, run_link
 ADDRESS = "https://guizo-lang.org/"
 BASE_COMMIT = "3237c1496bb7566637d2bacf51c67d8c984d4e56"
 UPSTREAM = "https://github.com/anthropics/rattle"
+# What each page of a preview says first. preview.py builds one.
+PREVIEW = "This is a preview, and not the site. The two checkers do not answer here, and what is said of them is invented."
 
 
 # What the pages say, and where it comes from
@@ -361,7 +363,7 @@ def security_contact(day_built: str) -> str:
     return "".join(f"{field}: {value}\n" for field, value in lines)
 
 
-def build(output: Path, checkers: Checkers, answers: dict, commit: str, run: str, day_built: str) -> None:
+def build(output: Path, checkers: Checkers, answers: dict, commit: str, run: str, day_built: str, preview: bool = False) -> None:
     corrected, proved = faults(), evidence()
     # A segment leads to the oldest of its faults, which is the first of them on the page.
     segments = [(group[0]["id"], "; ".join(it["name"] for it in group)) for group in woodcut.segments(corrected)]
@@ -442,7 +444,8 @@ def build(output: Path, checkers: Checkers, answers: dict, commit: str, run: str
                 "paper": about["paper"],
                 "menu": menu,
                 "canonical": ADDRESS + place.removesuffix("index.html"),
-                "robots": '<meta name="robots" content="noindex">' if about.get("index") == "no" else "",
+                "robots": '<meta name="robots" content="noindex">' if preview or about.get("index") == "no" else "",
+                "preview": f'<p class="preview" role="note">{PREVIEW}</p>\n' if preview else "",
                 "script": "".join(f'<script type="module" src="{up}js/{it}"></script>' for it in about.get("script", "").split()),
                 "body": fill(body, own, source),
             },
