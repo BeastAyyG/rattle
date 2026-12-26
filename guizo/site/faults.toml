@@ -194,6 +194,39 @@ files = [
 ]
 
 [[tests]]
+text = "The checker can be built on a Mac with Apple silicon and on Linux on ARM64. [The changes](https://github.com/openrattleorg/rattle/commit/97e51207375a86ad5e0453062e8964858ff672b0) for that are by noler-projects, Liam Harris and Alec Fritsch, in Open Rattle's repository. On Linux on x86-64 the checker does what it did."
+files = [
+  "antt/Cargo.lock",
+  "antt/crates/antt-core/src/lib.rs",
+  "antt/crates/antt-core/tests/common/mod.rs",
+  "antt/crates/antt-core/tests/core/shown.rs",
+  "antt/crates/antt-elab/Cargo.toml",
+  "antt/crates/antt-elab/build.rs",
+  "antt/crates/antt-elab/src/tests/the_walk/a_child_and_an_item.rs",
+  "antt/crates/antt-elab/src/tests/the_walk/behind_a_row.rs",
+  "antt/crates/antt-export/tests/command.rs",
+  "antt/crates/antt-native/tests/nat_fits_the_stack_margin.rs",
+  "antt/crates/antt-process-sys/src/lib.rs",
+  "antt/crates/antt/tests/cli_cache_on_trust.rs",
+  "antt/crates/antt/tests/cli_no_huge_pages.rs",
+  "antt/crates/antt/tests/cli_streams_that_cannot_be_written.rs",
+  "antt/docs/core-checker.md",
+  "antt/docs/kernel/proved.md",
+  "antt/kernels/proved/store/src/life/tests.rs",
+  "antt/kernels/proved/store/src/raw.rs",
+  "antt/kernels/proved/store/src/raw/tests.rs",
+  "antt/kernels/proved/tests/ulimit.rs",
+]
+
+[[tests]]
+text = "One of the first programs reports the area of some shapes. It gave zero for a triangle with two very long sides and a short one. [The change](https://github.com/cfigueiroa/guizo/pull/208), by JehadurRE, computes it in Kahan's form of Heron's formula, which does not lose it."
+files = [
+  "rattle/tests/first_programs/README.md",
+  "rattle/tests/first_programs/shape_report/expected.txt",
+  "rattle/tests/first_programs/shape_report/src/main.rt",
+]
+
+[[tests]]
 text = "The checker comes out with the same bytes from any folder, and a script builds it without the compiler. [The change](https://github.com/cfigueiroa/guizo/pull/205) is by 4lxn, who first proposed it to Rattle."
 files = [
   "antt/README.md",

@@ -6,7 +6,12 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ### Added
 
+- The checker AnTT can be built on a Mac with Apple silicon and on Linux on ARM64, and [a page](guizo/docs/ANTT_ON_A_MAC.md) says how. A workflow asks for it on Linux on each change of the checker, and on macOS by hand. [TESTING.md](guizo/docs/TESTING.md#antt-on-arm64) says what it has shown: all tests pass on Linux on ARM64, and on macOS some failed and some are not measured yet. The proved kernel runs on macOS too. The changes for this are by noler-projects, Liam Harris and Alec Fritsch, of [Open Rattle](https://github.com/openrattleorg/rattle), and [policy.toml](guizo/registry/policy.toml) names the commit of each. The compiler still runs on x86-64 Linux alone.
 - `rattle/bootstrap/antt.sh`, which builds the checker by itself, without the compiler, and prints the sums of its bytes. They are the same from any folder, so anyone can build the checker of a commit again and compare. 4lxn wrote it. The workflow `antt-alone` builds it in two folders, on two machines, and compares the bytes.
+
+### Changed
+
+- The example `shape_report` no longer gives zero for the area of a triangle with two very long sides and a short one. JehadurRE wrote the change.
 
 ## 0.1.0-alpha.5, of 2026-12-25
 

@@ -123,6 +123,8 @@ def notice_of(path: str, text: Callable[[str], str], existed_at_base: Callable[[
     program beside it. That one may be a symbolic link, which git keeps as the path that it leads to."""
     stem, end = posixpath.splitext(path)
     program = stem + ".rt"
+    if path.endswith("/expected.txt"):
+        program = posixpath.join(posixpath.dirname(path), "src/main.rt")
     if end not in (".stderr", ".stdout") and not (end == ".txt" and existed_at_base(program)):
         return text(path)
     said = text(program)
