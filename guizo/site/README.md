@@ -41,6 +41,7 @@ python3 guizo/tools/run.py refresh
 | [programs.py](programs.py), [changes.py](changes.py), [wording.py](wording.py) | What `build.py` takes from the programs and from the changelog, and how text and code are set |
 | [js/models.js](js/models.js) | Models of the programs of the first page, which the reader tries. Nothing is proved about them. `test/e2e.mjs` compares them with the records |
 | [woodcut.py](woodcut.py) | Draws the snake, the rattle and the bell as SVG, in the manner of the woodcuts of the *literatura de cordel* |
+| [preview.py](preview.py) | Builds the pages without the checkers, to look at a change |
 | [written.py](written.py) | Writes the page of the repository and what else says again what another file says first |
 | [banner.py](banner.py) | Prints the pictures of the page of the repository, for the light and for the dark, with the animal of `woodcut.py`. A picture there can load no font, so its words are outlines: [letters.py](letters.py) wrote them into [letters.json](letters.json) |
 | [fonts/](fonts/subset.py) | The three fonts, cut to the letters that the pages use, with their licenses |
@@ -59,6 +60,17 @@ The address is written once, in `ADDRESS` of [build.py](build.py). What the site
 Mail to `security@` and `hello@` is passed on to the maintainer. No mail is sent from the name, and its DMARC record asks others to refuse what claims to be.
 
 ## Building it
+
+To see a change to a page or to the style, a preview is enough. It needs Python 3.11 or later and no checker:
+
+```bash
+python3 guizo/site/preview.py /tmp/preview
+python3 -m http.server -d /tmp/preview
+```
+
+It is then at <http://localhost:8000/>. In a preview a stand-in takes the place of the two checkers: they do not answer, on the first page and on `check/`, and the numbers about them are invented. Each page says so in its first line. The clone has to be a full one, because the pages read the history. With Node and Chrome, `node guizo/site/test/e2e.mjs /tmp/preview /tmp/pictures --without-checkers` tries the pages. It ends by removing `card.html` from the folder.
+
+The site itself needs both checkers.
 
 Python 3.11 or later builds the pages, and Node 26 runs the rest. The checkers need the Rust toolchain of `antt/rust-toolchain.toml`, and take about twenty minutes each on four processors.
 

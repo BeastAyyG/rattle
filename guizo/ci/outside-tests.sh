@@ -62,10 +62,11 @@ fact machine "$(sed -n 's/^model name[^:]*: //p' /proc/cpuinfo | head -n 1), $(n
 
 case $name in
   faults)
-    take SuarezPM/RATTLEd 216b618d90c4361f2b11750004f2d0d7ad098af1
+    take SuarezPM/RATTLEd 27d637628dbb424b144d69224003daeff6cc5f3d
     compiler_facts
     fact rustc "$(rustc --version)"
-    python3 -W error "$root/guizo/tools/run.py" outside-faults "$work/theirs/twinrattle/kfb/items" --home "$home" --out "$out/faults.json"
+    # It ends with an error if a compiler hangs or breaks down: then it has not refused the program.
+    python3 -W error "$work/theirs/twinrattle/scripts/faults.py" "$home/bin/rattle" --out "$out/faults.json"
     ;;
   kernels)
     take Mukkandi-Sridhar/rattle-specgap ca9ef6f6a202c2d90f286e927feb4faebf138db2
