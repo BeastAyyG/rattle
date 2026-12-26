@@ -6,18 +6,19 @@ A program that Guizo refuses is as welcome here as one that it takes. The tests 
 
 ## Add yours
 
-You need no compiler and no Linux. All of it can be done on the page of the forge, and the checks answer in a few minutes.
+You need no compiler and no Linux. All of it can be done on the page of the forge, and the check of your program answers in about a minute.
 
 1. Think of a program of 30 to 300 lines that does something, and that is not in the table of [the page of the programs](https://guizo-lang.org/programs/) yet. The [open tasks](https://github.com/cfigueiroa/guizo/labels/everyday%20program) have ideas. If you take one, say so there. Your own idea needs no task.
-2. On the forge, [make a new file](https://github.com/cfigueiroa/guizo/new/main/guizo/everyday) with the name `YOUR_PROGRAM/main.rs`. It begins with two lines, what it does and who you are:
+2. On [the page of your e-mails](https://github.com/settings/emails), tick "Keep my email addresses private", if it is not yet. A commit shows the address of its author for good, so the checks refuse a private one.
+3. On the forge, [make a new file](https://github.com/cfigueiroa/guizo/new/main/guizo/everyday) with the name `YOUR_PROGRAM/main.rs`. It begins with two lines, what it does and who you are:
 
    ```rust
    //! Prints a table with each column as wide as its widest cell, and the numbers to the right.
    // By YOUR-NAME-ON-THE-FORGE.
    ```
 
-3. In the same folder, make `expected.txt`, with what it prints. [The Rust Playground](https://play.rust-lang.org/) runs it for you. If the program reads its input, put that in `input.txt`.
-4. Open the pull request into `main`. The checks build your program with both compilers. When one of them fails, its last lines say what to do.
+4. In the same folder, make `expected.txt`, with what it prints. [The Rust Playground](https://play.rust-lang.org/) runs it for you. If the program reads its input, put that in `input.txt`.
+5. Open the pull request into `main`. The checks build your program with both compilers. When one of them fails, its last lines say what to do.
 
 | File | What it has |
 |---|---|
