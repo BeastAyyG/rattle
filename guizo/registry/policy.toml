@@ -341,7 +341,7 @@ reason = "Correction contract-patterns of guizo/registry/corrections.toml: its t
 [[divergence]]
 path = "rattle/docs/THREAT_MODEL.md"
 kind = "modified"
-reason = "Correction contract-patterns of guizo/registry/corrections.toml: the fault is off the list, or the page says what is left of it. Correction edited-sources of guizo/registry/corrections.toml: what the page says of it."
+reason = "Correction contract-patterns of guizo/registry/corrections.toml: the fault is off the list, or the page says what is left of it. Correction edited-sources of guizo/registry/corrections.toml: what the page says of it. Correction process-command of guizo/registry/corrections.toml: what the page says of it."
 
 [[divergence]]
 paths = [
@@ -1519,3 +1519,50 @@ paths = [
 ]
 kind = "modified"
 reason = "Correction inline-words of guizo/registry/corrections.toml: a malformed or repeated `#[inline]` is refused."
+
+[[divergence]]
+paths = [
+  "rattle/compiler/backend/abi/ffi/README.md",
+  "rattle/compiler/backend/codegen/src/program.rt",
+  "rattle/compiler/backend/runtime/src/lib.rt",
+  "rattle/compiler/cli/rattle/src/sources.rt",
+  "rattle/compiler/cli/src/messages.rt",
+  "rattle/library/std/BUILD.bazel",
+  "rattle/library/std/README.md",
+  "rattle/library/std/src/os.rt",
+  "rattle/library/std/src/os/unix.rt",
+  "rattle/library/third_party/rust/std/src/process.rt",
+]
+kind = "modified"
+reason = "Correction process-command of guizo/registry/corrections.toml: a program can start another one, in a build without a theorem."
+
+[[divergence]]
+paths = [
+  "rattle/compiler/backend/runtime/src/unproved_calls.rt",
+  "rattle/library/std/src/os/unix/process.rt",
+  "rattle/library/std/src/os/unproved.rt",
+  "rattle/library/std/src/process/child.rt",
+  "rattle/library/std/src/process/command.rt",
+  "rattle/library/std/src/process/launch.rt",
+  "rattle/library/std/src/process/spawn.rt",
+  "rattle/library/std/src/process/status.rt",
+]
+kind = "added"
+reason = "Correction process-command of guizo/registry/corrections.toml: a program can start another one, in a build without a theorem."
+
+[[divergence]]
+paths = [
+  "rattle/library/std/tests/system/commands/BUILD.bazel",
+  "rattle/library/std/tests/system/commands/expected.txt",
+  "rattle/library/std/tests/system/commands/src/main.rs",
+  "rattle/library/std/tests/system/process/BUILD.bazel",
+  "rattle/library/std/tests/system/process/expected.txt",
+  "rattle/library/std/tests/system/process/src/main.rs",
+  "rattle/tests/ffi/failed_start/BUILD.bazel",
+  "rattle/tests/ffi/failed_start/expected.txt",
+  "rattle/tests/ffi/failed_start/src/main.rt",
+  "rattle/tests/unproved/outside_calls/BUILD.bazel",
+  "rattle/tests/unproved/outside_calls/src/main.rt",
+]
+kind = "added"
+reason = "Correction process-command of guizo/registry/corrections.toml: its tests."
