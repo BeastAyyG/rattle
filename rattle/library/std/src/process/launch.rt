@@ -3,7 +3,7 @@
 
 //! The three functions of `Command` that start a program. They are here, apart from the builder in `command.rt`,
 //! because no proof covers them: this is an `unproved` module of `std`, so a program that calls one gets no verdict,
-//! and `rattle build` without `--unproved` refuses it (issue 91 is the work that would prove it). Whatever the other
+//! and `rattle build` without `--unproved` refuses it. Whatever the other
 //! program does is outside every contract.
 
 use crate::io;

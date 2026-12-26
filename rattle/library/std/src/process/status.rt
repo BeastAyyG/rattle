@@ -1,7 +1,7 @@
 // Copyright 2026 Open Rattle contributors
 // SPDX-License-Identifier: Apache-2.0
 
-//! How a child ended, as Linux's `wait` reports it. A Windows twin, `status.windows.rt`, would hold a plain exit code.
+//! How a child ended, as Linux's `wait` reports it.
 
 use crate::fmt::{self, Debug, Display, Formatter};
 

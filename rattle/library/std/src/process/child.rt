@@ -3,7 +3,7 @@
 
 //! A program that was started, and the ends of its pipes. No proof covers this module: it is an `unproved` module of
 //! `std` (see `spawn.rt`), so a program that uses a `Child` gets no verdict, and `rattle build` without `--unproved`
-//! refuses it (issue 91). What the other program does, and when it ends, is outside every contract here.
+//! refuses it. What the other program does, and when it ends, is outside every contract here.
 //!
 //! As in Rust, dropping a `Child` does nothing to the program: it is not waited for and not killed, and one that ends
 //! first stays a zombie until this program ends, or until something waits for its number. Dropping its pipe ends

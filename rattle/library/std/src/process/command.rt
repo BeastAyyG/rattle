@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 //! A program to run, built up as Rust's `Command` is. Nothing here makes a system call: `spawn.rt` is the one file
-//! that starts a process, so a Windows twin of that file is all that another platform needs. `launch.rt` has the three
-//! functions of `Command` that start one.
+//! that starts a process. `launch.rt` has the three functions of `Command` that start one.
 //!
 //! Every function is partial: no contract says what it does yet.
 

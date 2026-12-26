@@ -1,4 +1,5 @@
 // Modified by Anthropic, 2026-12-14
+// Modified by the Guizo project: correction process-command of guizo/registry/corrections.toml.
 
 //! How a program ends, and how it starts another. Starting one has no proof (`process/launch.rt` says why), so a build
 //! with a theorem refuses a program that does it.

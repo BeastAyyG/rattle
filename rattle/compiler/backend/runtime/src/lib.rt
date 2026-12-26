@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction process-command of guizo/registry/corrections.toml.
 
 //! What a program needs in order to run on x86-64 Linux with no libc: a way to start, and a routine
 //! for each MIR operation that calls the kernel.

@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction process-command of guizo/registry/corrections.toml.
 
 //! The files that a proving step's errors can be in.
 
@@ -398,7 +399,7 @@ fn copy_of(source: &SourceFile) -> SourceFile {
 #[never_panics]
 fn process_advice(name: &str) -> &'static str {
     if name.starts_with("std::process::") {
-        "\n    `Command` starts another program, which no proof covers yet, so only `rattle build --unproved` can build a program that does it (issue 91)"
+        "\n    `Command` starts another program, which no proof covers yet, so only `rattle build --unproved` can build a program that does it"
     } else {
         ""
     }

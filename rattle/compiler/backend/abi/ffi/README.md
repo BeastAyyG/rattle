@@ -1,3 +1,5 @@
+<!-- Modified by the Guizo project: correction process-command of guizo/registry/corrections.toml. -->
+
 # Calling C and Rust
 
 An `extern` block declares functions that the program calls in its own process, and foreign code can call an `extern "C" fn`. The link writes [an adapter](adapters/src/plan.rt) between the two calling conventions for each.

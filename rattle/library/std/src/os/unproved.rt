@@ -25,8 +25,6 @@
 //!
 //! A string ends with its only zero. A table of addresses is a byte slice of 8-byte little-endian addresses that
 //! ends with a zero address. The caller has to keep what the addresses name alive and unmoved over the call.
-//!
-//! On Windows, `os/unproved.windows.rt` takes the place of this file, and every function answers -38 (`ENOSYS`).
 
 #[system_call = "fork"]
 unsafe fn raw_fork() -> isize;

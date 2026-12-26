@@ -1,8 +1,8 @@
 // Copyright 2026 Open Rattle contributors
 // SPDX-License-Identifier: Apache-2.0
 
-//! Starting a process: the one part of `process` that depends on the operating system, and so the file that a
-//! Windows twin, `spawn.windows.rt`, replaces.
+//! Starting a process: the one part of `process` that depends on the operating system, and so the file that
+//! another platform would replace.
 //!
 //! No proof covers this file, and it is an `unproved` module of `std` (see `os/unproved.rt`). A program that
 //! reaches it gets no verdict, and a build with a theorem refuses it. It makes `fork`, `execve` and `wait4`.
