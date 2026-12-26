@@ -227,6 +227,12 @@ async function check() {
   const page = await chrome.page();
   await page.look(LOOKS.wide);
   await page.open(at("check/"));
+  // The letters of the textarea are transparent, so the drawing has to be exactly where they are.
+  const [typed, drawn] = await page.evaluate(`["#editor textarea", "#editor .paint .lines"].map((it) => {
+    const style = getComputedStyle(document.querySelector(it));
+    return style.fontSize + " " + style.lineHeight + " " + style.fontFamily;
+  })`);
+  hold("check: the proof is drawn in the size in which it is typed", typed === drawn, `${typed}, and drawn ${drawn}`);
   const state = (id, wanted) => `document.getElementById("${id}").dataset.state === "${wanted}"`;
   const open = (id) => page.evaluate(`document.querySelector('#tabs [data-id="${id}"]').click()`);
   const read = (id) => page.evaluate(`document.getElementById("${id}").textContent`);
