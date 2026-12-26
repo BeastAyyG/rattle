@@ -192,3 +192,11 @@ text = "Six contracts have to refuse a function with a mistake in it. [The tests
 files = [
   "rattle/tests/programs/variants.sh",
 ]
+
+[[tests]]
+text = "One of the first programs reports the area of some shapes. It gave zero for a triangle with two very long sides and a short one. [The change](https://github.com/cfigueiroa/guizo/pull/208), by JehadurRE, computes it in Kahan's form of Heron's formula, which does not lose it."
+files = [
+  "rattle/tests/first_programs/README.md",
+  "rattle/tests/first_programs/shape_report/expected.txt",
+  "rattle/tests/first_programs/shape_report/src/main.rt",
+]

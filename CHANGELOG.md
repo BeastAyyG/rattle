@@ -4,6 +4,10 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ## Unreleased
 
+### Changed
+
+- The example `shape_report` no longer gives zero for the area of a triangle with two very long sides and a short one. JehadurRE wrote the change.
+
 ## 0.1.0-alpha.5, of 2026-12-25
 
 The fifth compiler to download, with three more corrections, 64 in all, and with `guizo test`.
