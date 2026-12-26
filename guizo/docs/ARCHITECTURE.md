@@ -60,11 +60,12 @@ Upstream documents six stages (INVENTORY, [inventory/03-backend-bootstrap-tcb.md
 | `guizo/tools/` | The guards: registries, provenance, leaks, identities, links and numbers of the pages, citations, Windows paths, the files of a checkout, advisories, the upstream watch and the reading list. The programs that read what a run left into a record. The comparisons of a program in Guizo with the one that it replaces. |
 | `guizo/ci/` | Scripts the workflows run, each with a test of its own, and the tables of mutations that test those tests. |
 | `guizo/programs/`, `guizo/examples/` | Programs with a contract and a proof, and the library that came from another project. |
+| `guizo/everyday/` | Ordinary programs in Rust, written by whoever wants to. They are built with `rustc` and with Guizo, and have to print the same. |
 | `guizo/proofs/` | A proof about a model, with the broken versions that must be refused. |
 | `guizo/measurements/` | The record of each run that a page cites. |
 | `guizo/site/` | The site, and the checker as WebAssembly that its pages run. |
 | `guizo/toolchain/` | The compiler as a download: how it is packed, installed and tried, and the command `guizo`, which proves a program without Bazel. |
-| `.github/workflows/` | 25 workflows. On a change of what they are about: `guizo-checks`, on every one, and `antt-alone`, `antt-arm64`, `antt-build`, `antt-recheck`, `antt-suite`, `async`, `cargo`, `compiler-correction`, `corrections`, `first-pull-request`, `installments`, `programs`, `site`, `small-program`, `stack`, `systems` and `upstream-tests`. Each day or week: `advisories`, `published` and `upstream-watch`. By hand: `bootstrap-probe`, `original-tests` and `toolchain`. [TESTING.md](TESTING.md) says what they check. |
+| `.github/workflows/` | 26 workflows. On a change of what they are about: `guizo-checks`, on every one, and `antt-alone`, `antt-arm64`, `antt-build`, `antt-recheck`, `antt-suite`, `async`, `cargo`, `compiler-correction`, `corrections`, `everyday`, `first-pull-request`, `installments`, `programs`, `site`, `small-program`, `stack`, `systems` and `upstream-tests`. Each day or week: `advisories`, `published` and `upstream-watch`. By hand: `bootstrap-probe`, `original-tests` and `toolchain`. [TESTING.md](TESTING.md) says what they check. |
 
 None of the fork's own parts decides whether a proof is accepted. Whoever uses the download also trusts how it was packed, which [its page](../toolchain/README.md#how-it-was-made) tells. See [DECISIONS/0004-tools-in-python-for-now.md](DECISIONS/0004-tools-in-python-for-now.md).
 

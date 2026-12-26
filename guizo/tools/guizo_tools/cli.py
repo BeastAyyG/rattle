@@ -17,7 +17,7 @@ import tomllib
 from pathlib import Path
 from types import ModuleType
 
-from . import (advisories, before_push, bootstrap_record, checkout, citations, compiler_corrections, corrections, features, figures,
+from . import (advisories, before_push, bootstrap_record, checkout, citations, compiler_corrections, corrections, everyday, features, figures,
                follow, identity, mutation_gate, original_tests, outside_tests, ports, programs_record, provenance, recheck_record,
                records, registry, same_answers, same_digests, same_facts, same_limits, same_lines, sbom, scan, toolchain, upstream_tests, watch,
                windows_paths)
@@ -617,6 +617,29 @@ def cmd_outside_tests(args: argparse.Namespace) -> int:
     return _fail("outside tests", found)
 
 
+def cmd_everyday(args: argparse.Namespace) -> int:
+    programs, wrong = everyday.read(args.root)
+    if unknown := set(args.program) - {it.name for it in programs}:
+        wrong += [f"there is no program {it} that can be read" for it in sorted(unknown)]
+    if wrong or args.guizo is None:
+        code = _fail("everyday programs", wrong)
+        if code == 0:
+            print(f"  {len(programs)} program(s), {sum(1 for it in programs if it.refused)} that Guizo refuses")
+        return code
+    answers = []
+    with tempfile.TemporaryDirectory() as work:
+        for program in programs:
+            if args.program and program.name not in args.program:
+                continue
+            answer, problems = everyday.ask(args.root, program, args.rustc, args.guizo, Path(work))
+            print(f"{program.name}: {answer}", flush=True)
+            answers.append((program, answer, problems))
+    if args.markdown:
+        with args.markdown.open("a", encoding="utf-8", newline="\n") as page:
+            page.write(everyday.markdown(answers))
+    return _fail("everyday programs", [f"{it.name}: {problem}" for it, _, problems in answers for problem in problems])
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="guizo-tools", description=__doc__)
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT, help="repository root")
@@ -868,6 +891,13 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_argument("--compare", type=Path, help="a written record: a fault that it says is gone may not show")
     sub.add_argument("--out", type=Path, help="write the record here")
     sub.set_defaults(run=cmd_outside_tests)
+
+    sub = commands.add_parser("everyday", help="the everyday programs of guizo/everyday: their files, and with --guizo what both compilers make of them")
+    sub.add_argument("program", nargs="*", help="the names of the programs, or none for all of them")
+    sub.add_argument("--guizo", help="the command guizo of an installed compiler")
+    sub.add_argument("--rustc", default="rustc", help="the compiler of Rust")
+    sub.add_argument("--markdown", type=Path, help="add a table of the answers to this file")
+    sub.set_defaults(run=cmd_everyday)
 
     args = parser.parse_args(argv)
     args.root = args.root.resolve()

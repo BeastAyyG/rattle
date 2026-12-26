@@ -285,6 +285,17 @@ The workflow `advisories` asks <https://osv.dev> which published security adviso
 
 `python3 guizo/tools/run.py advisories` asks the same from any machine.
 
+## What runs on the everyday programs
+
+[The everyday programs](../everyday/README.md) are ordinary Rust, and anyone can add one. When one of them changes, or the published compiler does, the workflow `everyday` builds each with `rustc` and with that compiler, which proves first that the program is safe. Both have to print what the folder of the program says. These things fail it:
+
+- `rustc` refuses the program, or the program prints something else with it. Then the program or its `expected.txt` is wrong.
+- Guizo refuses what `rustc` takes, and the folder has no `refused.txt` with the words of the refusal. So a fault that a program finds is written down, and stays in sight.
+- Guizo takes a program that has a `refused.txt`. The fault is gone, and the file has to go too.
+- The program prints something else when Guizo built it.
+
+`python3 guizo/tools/run.py everyday` is the tool, and `guizo/tools/tests/test_everyday.py` tests it with stand-ins for the compilers.
+
 ## What runs each week from the tests of other projects
 
 Three projects of other people test Rattle in ways that this one did not. The workflow `outside-tests` takes each one at a fixed commit and runs it on Guizo, each week and when the kernels or the published compiler change. [Its script](../ci/outside-tests.sh) says what each case does.
