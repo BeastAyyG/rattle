@@ -14,7 +14,7 @@ This runs the tests of a program, times it, shows which lines ran, looks for inp
 
 ## Use it
 
-`guizo test`, `guizo bench`, `guizo coverage` and `guizo fuzz` come after v0.1.0-alpha.4 of [the toolchain](../toolchain/README.md), and need Python 3.11 or later. They call `cargo-guizo`, in the same folder `bin`. The others are commands of `cargo-guizo`. If you have Cargo, `cargo guizo` is the same command.
+`guizo test`, `guizo bench`, `guizo coverage` and `guizo fuzz` came with v0.1.0-alpha.5 of [the toolchain](../toolchain/README.md), and need Python 3.11 or later. They call `cargo-guizo`, in the same folder `bin`. The others are commands of `cargo-guizo`. If you have Cargo, `cargo guizo` is the same command.
 
 ### With v0.1.0-alpha.4
 
