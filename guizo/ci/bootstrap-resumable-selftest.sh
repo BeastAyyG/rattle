@@ -282,6 +282,7 @@ expect_stage1 none antt "a run without a given compiler"
 
 # Where the sources have antt.sh, build_antt is given the name of the package first.
 touch "$work/given/rattle/bootstrap/antt.sh"
+commit given "antt.sh"
 run given
 expect_status given 0 "sources with antt.sh"
 expect_stage1 none "antt antt" "sources with antt.sh"
