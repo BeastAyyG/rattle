@@ -231,9 +231,12 @@ def _git(root: Path, *arguments: str) -> bytes:
 
 
 def files_of(root: Path, commit: str) -> list[str]:
-    """The files that a commit changed."""
+    """The files that a commit changed, without what the fork writes of itself.
+
+    Whoever brings a correction from outside may have counted the pages of `guizo/docs` again in the same commit.
+    """
     listed = _git(root, "diff", "--name-only", "--no-renames", "-z", f"{commit}~1", commit)
-    return [name for name in listed.decode("utf-8").split("\0") if name]
+    return [name for name in listed.decode("utf-8").split("\0") if name and not name.startswith("guizo/")]
 
 
 def is_a_test(path: str) -> bool:
