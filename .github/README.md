@@ -37,7 +37,7 @@ guizo run --proved ~/.guizo/examples/installments 10000 3
 
 For Linux on x86-64, with AVX2: 314 MB to download, 3.4 GB on disk, no password. [About the install](https://guizo-lang.org/install/)
 
-The example splits 100.00 in three: 33.34, 33.33 and 33.33. Proving it, writing the program and running it took 3 to 5 seconds on four systems. Its promises hold for every price, and not only for those that a test tried:
+The example splits 100.00 in three: 33.34, 33.33 and 33.33. Proving it, writing the program and running it took 4 to 8 seconds on four systems. Its promises hold for every price, and not only for those that a test tried:
 
 ```rust
 #[total]
@@ -74,7 +74,7 @@ guizo new change
 guizo run --proved change
 ```
 
-This makes a small program that gives change, with a promise and its proof, for you to edit. It proves the program and prints 750. While you work, `guizo check change` names what is not proved yet, in 1 to 2 seconds.
+This makes a small program that gives change, with a promise and its proof, for you to edit. It proves the program and prints 750. While you work, `guizo check change` names what is not proved yet, in 1 to 3 seconds.
 
 ## What works today
 
@@ -90,7 +90,7 @@ A row counts as working only when a test in this repository uses it and passed i
 | [**Networking**](../guizo/docs/FEATURES.md#networking) | Addresses, TCP, UDP, and HTTP without its sockets | TLS, QUIC | 4 of 9 |
 | [**C and Rust**](../guizo/docs/FEATURES.md#c-and-rust) | Calls in both directions | A proof of the program that mixes them | 6 of 8 |
 | [**Proofs**](../guizo/docs/FEATURES.md#proofs) | What a function returns, what a program reads and writes, and that it ends | A proof for every safe program, and time | 6 of 8 |
-| [**The command `guizo`**](../guizo/docs/FEATURES.md#the-command-guizo) | `new`, `check`, `prove` and `run`. The version after `v0.1.0-alpha.4` has `test` too | Crates from crates.io | 7 of 8 |
+| [**The command `guizo`**](../guizo/docs/FEATURES.md#the-command-guizo) | `new`, `check`, `prove`, `run` and `test` | Crates from crates.io | 7 of 8 |
 | [**Tools**](../guizo/docs/FEATURES.md#tools) | Errors that point at the line, a formatter, an interpreter | Line numbers in a debugger | 8 of 10 |
 | [**Libraries for programs**](../guizo/docs/FEATURES.md#libraries-for-programs) | JSON, CSV, TOML, dates, gzip, a small database, regular expressions, SHA-256 | A web server, an interface on a screen | 13 of 17 |
 | [**Systems**](../guizo/docs/FEATURES.md#systems) | Linux on x86-64 with AVX2 | macOS, Windows, ARM64 | 1 of 5 |
@@ -112,11 +112,11 @@ A row counts as working only when a test in this repository uses it and passed i
 ## Do not take our word for it
 
 - **The same bytes, twice.** Two machines built the compiler that you download, and it came out equal. [Both runs, and what they began with](https://guizo-lang.org/install/#before)
-- **None failed.** The compiler that you download passed all 4,490 of Rattle's own tests, in [a public run](../guizo/docs/TESTING.md#what-runs-when-someone-asks-for-the-original-tests). The checker has 9,841 more, and passed them too.
+- **None failed.** The compiler that you download passed all 4,493 of Rattle's own tests, in [a public run](../guizo/docs/TESTING.md#what-runs-when-someone-asks-for-the-original-tests). The checker has 9,841 more, and passed them too.
 - **It guards itself.** [A tool proved in Guizo](../guizo/programs/README.md) checks every change made to Guizo.
 - **Every claim has a receipt.** [The status](../guizo/docs/STATUS.md) gives its evidence and a label, down to "unknown".
 
-Right now: [![guizo-checks](https://github.com/cfigueiroa/guizo/actions/workflows/guizo-checks.yml/badge.svg?branch=main)](https://github.com/cfigueiroa/guizo/actions/workflows/guizo-checks.yml) The compiler to install is [v0.1.0-alpha.4](https://github.com/cfigueiroa/guizo/releases/tag/v0.1.0-alpha.4), of 25 December 2026, with 61 of the 64 corrections. The last correction came in on 25 December 2026.
+Right now: [![guizo-checks](https://github.com/cfigueiroa/guizo/actions/workflows/guizo-checks.yml/badge.svg?branch=main)](https://github.com/cfigueiroa/guizo/actions/workflows/guizo-checks.yml) The compiler to install is [v0.1.0-alpha.5](https://github.com/cfigueiroa/guizo/releases/tag/v0.1.0-alpha.5), of 25 December 2026, with all 64 corrections. The last correction came in on 25 December 2026.
 
 ## Fair questions
 
