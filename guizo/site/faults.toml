@@ -217,3 +217,21 @@ files = [
   "antt/kernels/proved/store/src/raw/tests.rs",
   "antt/kernels/proved/tests/ulimit.rs",
 ]
+
+[[tests]]
+text = "One of the first programs reports the area of some shapes. It gave zero for a triangle with two very long sides and a short one. [The change](https://github.com/cfigueiroa/guizo/pull/208), by JehadurRE, computes it in Kahan's form of Heron's formula, which does not lose it."
+files = [
+  "rattle/tests/first_programs/README.md",
+  "rattle/tests/first_programs/shape_report/expected.txt",
+  "rattle/tests/first_programs/shape_report/src/main.rt",
+]
+
+[[tests]]
+text = "The checker comes out with the same bytes from any folder, and a script builds it without the compiler. [The change](https://github.com/cfigueiroa/guizo/pull/205) is by 4lxn, who first proposed it to Rattle."
+files = [
+  "antt/README.md",
+  "rattle/bootstrap.sh",
+  "rattle/bootstrap/antt.sh",
+  "rattle/bootstrap/for-musl.sh",
+  "rattle/bootstrap/steps.sh",
+]
