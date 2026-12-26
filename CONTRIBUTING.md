@@ -52,6 +52,7 @@ If you know Rust, write [an everyday program](guizo/everyday/README.md): 30 to 3
 
 ## Before a larger change
 
+- [Questions that you may have](guizo/docs/QUESTIONS.md) answers doubts about the project, and says how to check its claims yourself.
 - [The status](guizo/docs/STATUS.md) says what exists, what was only documented and what nobody has tried.
 - [guizo/AGENTS.md](guizo/AGENTS.md) has the rules of the fork. They apply to people and to AI agents alike.
 - [The charter](guizo/docs/PROJECT_CHARTER.md) says what the project is for and what it will not claim.

@@ -126,6 +126,8 @@ Right now: [![guizo-checks](https://github.com/cfigueiroa/guizo/actions/workflow
 
 ## Fair questions
 
+Was it made with AI, who reviews, how do you check this without trusting us? [Questions that you may have](../guizo/docs/QUESTIONS.md) answers these and more.
+
 **What does a proof cover?** The promises, down to a model of Linux on x86-64. [Not time, and not the hardware itself](../guizo/toolchain/README.md#what-a-verdict-says).
 
 **Who wrote the corrections?** Other people did, first, but for three. Guizo tests their work, brings it together, and [names each one](https://guizo-lang.org/faults/).
