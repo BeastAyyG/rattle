@@ -49,7 +49,7 @@ They cover less than the word may suggest. What is proved holds for every input,
 
 ## What does "proved safe" cover?
 
-For a program without contracts and without foreign code, it says that no input makes it touch memory that is not its own, or do what Rust calls undefined behaviour ([what a pass says](../everyday/README.md#what-a-pass-says)). It does not say that the output is right, that the program ends or that it never panics. The program can also run out of stack, heap or threads, and nothing is said about time or secrets ([not known](GUARANTEES.md#not-known)).
+For a program without contracts and without foreign code, it says that no input makes it touch memory that is not its own, or do what Rust calls undefined behaviour ([what a pass says](../everyday/README.md#what-a-pass-says)). The proof is about the program as the front end read it, and the front end is [known to be wrong in places](GUARANTEES.md#known-to-be-false). It does not say that the output is right, that the program ends or that it never panics. The program can also run out of stack, heap or threads, and nothing is said about time or secrets ([not known](GUARANTEES.md#not-known)).
 
 ## What do I have to trust?
 
