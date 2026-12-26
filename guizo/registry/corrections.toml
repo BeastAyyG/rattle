@@ -1241,7 +1241,6 @@ fails = [
   "header_dotted_swapped_constructor_is_refused",
   "header_two_line_swapped_constructor_is_refused",
   "body_dotted_swapped_constructor_is_refused",
-  "body_two_line_swapped_constructor_is_refused",
   "renamed_constructor_under_non_constructor_name_is_refused",
 ]
 
@@ -1261,6 +1260,7 @@ from = [
   "https://github.com/openrattleorg/rattle/commit/b9cc4b3233606ef808aaca9fe3919c0b2d5a9fca",
 ]
 patch_ids = ["7288aac25a21d5357fe40be6349507cbdccfaee5", "e344a4630f20cd597b0b25f7027828e4fe40a271"]
+changed = "The two commits are one here. The tests look at the words of the refusal and not at its kind, so that they still compile when the correction is taken out."
 commit = "0e7c65c23aaa6eea9622a3c332ee8073132eff7e"
 tests = "-p antt-elab --test glob_row_named_like_library"
 fails = [
