@@ -117,10 +117,11 @@ class ProvenanceTest(unittest.TestCase):
 
     def test_the_notice_of_an_expected_output_stands_in_the_program(self):
         base = {"t/a.rt": "fn a() {}\n", "t/a.txt": "1\n", "t/a.stdout": "1\n", "t/words.txt": "one\n"}
-        for output in ("t/a.txt", "t/a.stdout"):
-            changes = {output: "modified", "t/a.rt": "modified"}
-            told = {output: "2\n", "t/a.rt": f"fn a() {{}}\n// {MARKER}\n"}
-            untold = told | {"t/a.rt": "fn a() { }\n"}
+        base |= {"t/b/src/main.rt": "fn a() {}\n", "t/b/expected.txt": "1\n"}
+        for output, program in (("t/a.txt", "t/a.rt"), ("t/a.stdout", "t/a.rt"), ("t/b/expected.txt", "t/b/src/main.rt")):
+            changes = {output: "modified", program: "modified"}
+            told = {output: "2\n", program: f"fn a() {{}}\n// {MARKER}\n"}
+            untold = told | {program: "fn a() { }\n"}
             entries = policy(*changes.items())
             found = [provenance.check(entries, changes, base.__getitem__, head.__getitem__, base.__contains__) for head in (told, untold)]
             self.assertEqual(found[0], [])

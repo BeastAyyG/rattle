@@ -466,7 +466,7 @@ class Sources(unittest.TestCase):
             build.written_down("A line is lost.")
 
     def test_a_fault_that_was_not_corrected(self) -> None:
-        self.listed["faults.toml"]["fault"][0]["files"].append("antt/README.md")
+        self.listed["faults.toml"]["fault"][0]["files"].append("antt/LICENSE")
         with self.assertRaisesRegex(build.Unfit, "do not name the same files"):
             build.faults()
 

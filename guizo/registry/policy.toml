@@ -1485,3 +1485,27 @@ paths = [
 ]
 kind = "added"
 reason = "Correction function-any of guizo/registry/corrections.toml: its tests."
+
+[[divergence]]
+paths = [
+  "rattle/tests/first_programs/README.md",
+  "rattle/tests/first_programs/shape_report/expected.txt",
+  "rattle/tests/first_programs/shape_report/src/main.rt",
+]
+kind = "modified"
+reason = "Pull request 208 of this repository, by JehadurRE, who first proposed it upstream as pull request 1648: the example shape_report computes the area of a needle triangle without losing it."
+
+[[divergence]]
+paths = [
+  "antt/README.md",
+  "rattle/bootstrap.sh",
+  "rattle/bootstrap/for-musl.sh",
+  "rattle/bootstrap/steps.sh",
+]
+kind = "modified"
+reason = "Pull request 205 of this repository, by 4lxn, who first proposed it upstream as pull request 252: the checker comes out with the same bytes from any folder, and a script builds it alone."
+
+[[divergence]]
+path = "rattle/bootstrap/antt.sh"
+kind = "added"
+reason = "Pull request 205 of this repository, by 4lxn, who first proposed it upstream as pull request 252: the checker comes out with the same bytes from any folder, and a script builds it alone."
