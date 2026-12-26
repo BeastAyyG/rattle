@@ -18,10 +18,10 @@ Most of this is not our work. Of the 106 that work, 83 came with Rattle, which A
 
 | Run | What it is |
 |---|---|
-| [original-tests](https://github.com/cfigueiroa/guizo/actions/runs/51791210881) | Rattle's own tests, with the compiler that the site offers. [Record](../measurements/original-tests-run-51791210881.json) |
+| [original-tests](https://github.com/cfigueiroa/guizo/actions/runs/51818159304) | Rattle's own tests, with the compiler that the site offers. [Record](../measurements/original-tests-run-51818159304.json) |
 | [antt-suite](https://github.com/cfigueiroa/guizo/actions/runs/51762147114) | The tests of AnTT, the checker. [Record](../measurements/antt-suite-run-51762147114.json) |
 | [programs](https://github.com/cfigueiroa/guizo/actions/runs/51729082800) | The programs of `guizo/programs`, proved and compared with others. [Record](../measurements/programs-run-51729082800.json) |
-| [toolchain](https://github.com/cfigueiroa/guizo/actions/runs/51823316823) | The compiler, installed and used as its page says. [Record](../measurements/toolchain-run-51823316823.json) |
+| [toolchain](https://github.com/cfigueiroa/guizo/actions/runs/51855876187) | The compiler, installed and used as its page says. [Record](../measurements/toolchain-run-51855876187.json) |
 | [stack](https://github.com/cfigueiroa/guizo/actions/runs/51841229286) | The libraries of `guizo/stack`, tested and not proved. [Record](../measurements/stack-run-51841229286.json) |
 | [async](https://github.com/cfigueiroa/guizo/actions/runs/51833456690) | The runtime of `guizo/stack/runtime`. [Record](../measurements/async-run-51833456690.json) |
 | [cargo](https://github.com/cfigueiroa/guizo/actions/runs/51834811494) | The command of `guizo/cargo`. [Record](../measurements/cargo-run-51834811494.json) |
@@ -172,8 +172,8 @@ Most of this is not our work. Of the 106 that work, 83 came with Rattle, which A
 | `guizo check`, and `--only` for one function | works | [`check-only`](../../guizo/toolchain/try.sh) | Guizo | |
 | `guizo new` | works | [`page-write`](../../guizo/toolchain/try.sh) | Guizo | |
 | A refusal of an axiom that nobody allowed | works | [`own-axiom`](../../guizo/toolchain/try.sh) | Guizo | |
-| `guizo test` | works | [`test`](../../guizo/cargo/cargo-guizo) | [open-rattle](https://github.com/openrattleorg/rattle) | It comes with the version after v0.1.0-alpha.4, and works with that one from a clone of the repository. A test proves nothing. |
-| Packages, and the commands of Cargo | partly | [`run-with-package`](../../guizo/cargo/cargo-guizo) | [open-rattle](https://github.com/openrattleorg/rattle) | Packages come from a folder, an archive or a git repository, and there is a lock file. Nothing comes from crates.io. `cargo-guizo` comes with the version after v0.1.0-alpha.4. |
+| `guizo test` | works | [`test`](../../guizo/cargo/cargo-guizo) | [open-rattle](https://github.com/openrattleorg/rattle) | A test proves nothing. |
+| Packages, and the commands of Cargo | partly | [`run-with-package`](../../guizo/cargo/cargo-guizo) | [open-rattle](https://github.com/openrattleorg/rattle) | Packages come from a folder, an archive or a git repository, and there is a lock file. Nothing comes from crates.io. The command is `cargo-guizo`. |
 
 ## Tools
 
