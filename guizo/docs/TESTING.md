@@ -112,6 +112,8 @@ Later that day [run 51763445580](https://github.com/cfigueiroa/guizo/actions/run
 
 [Run 51764204472](https://github.com/cfigueiroa/guizo/actions/runs/51764204472) asked for the compiler with all 64 ([raw data](../measurements/compiler-correction-run-51764204472.json)). Bazel tests 29 of them: the 26, and three of faults that the base lists itself. All 47 targets pass with that compiler, and with that of the base each of the 29 shows its own fault. This compiler has 112,085,440 bytes.
 
+[Run 51850500339](https://github.com/cfigueiroa/guizo/actions/runs/51850500339) asked for the compiler with all 65 ([raw data](../measurements/compiler-correction-run-51850500339.json)). Bazel tests 30 of them: the 29, and the one that gives a function an id. All 49 targets pass with that compiler, and with that of the base each of the 30 shows its own fault. This compiler has 112,099,056 bytes.
+
 Until that day the script had one correction, that of upstream's item 21. Its half `without` built a compiler too, and its half `with` ran the proof of the crate that the correction changes.
 
 The first run, [run 51145470851](https://github.com/cfigueiroa/guizo/actions/runs/51145470851) of 2026-12-22, gave what each job asked then (MEASURED, one run, [raw data](../measurements/compiler-correction-run-51145470851.json)):
