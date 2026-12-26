@@ -132,6 +132,18 @@ class ProvenanceTest(unittest.TestCase):
         found = provenance.check(policy(*only.items()), only, base.__getitem__, head.__getitem__, base.__contains__)
         self.assertEqual(found, [f"t/words.txt: modified without the notice {MARKER!r}"])
 
+    def test_the_notice_of_a_page_of_codes_stands_with_the_declarations(self):
+        codes, matter = "antt/docs/elaborator/codes/", "antt/crates/antt-elab/src/matter/"
+        for page, source in (("Scope-d-l.md", "scope.rs"), ("ExpectedType.md", "expected_type.rs")):
+            changes = {codes + page: "modified", matter + source: "modified"}
+            base = {codes + page: "one\n", matter + source: "enum A {}\n"}
+            told = {codes + page: "two\n", matter + source: f"// {MARKER}\nenum A {{}}\n"}
+            untold = told | {matter + source: "enum A { }\n"}
+            entries = policy(*changes.items())
+            found = [provenance.check(entries, changes, base.__getitem__, head.__getitem__, base.__contains__) for head in (told, untold)]
+            self.assertEqual(found[0], [])
+            self.assertEqual(sorted(problem.partition(":")[0] for problem in found[1]), sorted(changes))
+
     def test_one_entry_may_name_several_files(self):
         head = {"src/a.rs": UPSTREAM["src/a.rs"] + MARKER, "README.md": UPSTREAM["README.md"]}
         document = {

@@ -132,7 +132,7 @@ reason = "The fork's test of its own part of the correction of fault E302: the f
 [[divergence]]
 path = "antt/crates/antt-elab/src/scope/decls.rs"
 kind = "modified"
-reason = "Correction R89 of guizo/registry/corrections.toml: a fixity line in a `mutual` block is refused when it names an operator that a line of the block brought and that the block does not declare. The base dropped such a line without a word."
+reason = "Correction R89 of guizo/registry/corrections.toml: a fixity line in a `mutual` block is refused when it names an operator that a line of the block brought and that the block does not declare. The base dropped such a line without a word. Correction E307 of guizo/registry/corrections.toml: `open … use *` lends no name that a later line of the block takes."
 
 [[divergence]]
 path = "antt/crates/antt-elab/tests/mutual_block_fixities.rs"
@@ -142,12 +142,12 @@ reason = "Correction R89 of guizo/registry/corrections.toml: its tests, as their
 [[divergence]]
 path = "antt/crates/antt-elab/src/scope/glob.rs"
 kind = "modified"
-reason = "Correction E172 of guizo/registry/corrections.toml: two lines that bring every name of a module, and bring one operator with two fixities, are refused."
+reason = "Correction E172 of guizo/registry/corrections.toml: two lines that bring every name of a module, and bring one operator with two fixities, are refused. Correction R111 of guizo/registry/corrections.toml: a `use` line below the header is refused when a line that brings every name covered its first name, and a library has that name."
 
 [[divergence]]
 path = "antt/crates/antt-elab/src/scope/imports.rs"
 kind = "modified"
-reason = "Correction E172 of guizo/registry/corrections.toml: whether two lines bring one operator with two fixities is asked before the two are taken for one."
+reason = "Correction E172 of guizo/registry/corrections.toml: whether two lines bring one operator with two fixities is asked before the two are taken for one. Correction R101 of guizo/registry/corrections.toml: a `use` line that goes through a type's name brings a constructor by its own name alone. Correction R131 of guizo/registry/corrections.toml: a library that is mounted behind an applied name keeps the arguments of that name, and a use that lacks them is refused."
 
 [[divergence]]
 path = "antt/crates/antt-elab/src/scope/layers.rs"
@@ -312,7 +312,7 @@ reason = "Correction 42 of guizo/registry/corrections.toml: its tests, which are
 [[divergence]]
 path = "antt/crates/antt-elab/src/scope/means.rs"
 kind = "modified"
-reason = "Correction E269 of guizo/registry/corrections.toml: whether a name means a member of an item, and another thing than an operator of the module that shares the item's name."
+reason = "Correction E269 of guizo/registry/corrections.toml: whether a name means a member of an item, and another thing than an operator of the module that shares the item's name. Correction R111 of guizo/registry/corrections.toml: a `use` line below the header is refused when a line that brings every name covered its first name, and a library has that name. Correction R131 of guizo/registry/corrections.toml: a library that is mounted behind an applied name keeps the arguments of that name, and a use that lacks them is refused."
 
 [[divergence]]
 path = "antt/crates/antt-elab/tests/operators_behind_a_shared_name.rs"
@@ -342,7 +342,7 @@ reason = "Correction contract-patterns of guizo/registry/corrections.toml: its t
 [[divergence]]
 path = "rattle/docs/THREAT_MODEL.md"
 kind = "modified"
-reason = "Correction contract-patterns of guizo/registry/corrections.toml: the fault is off the list, or the page says what is left of it. Correction edited-sources of guizo/registry/corrections.toml: what the page says of it."
+reason = "Correction contract-patterns of guizo/registry/corrections.toml: the fault is off the list, or the page says what is left of it. Correction edited-sources of guizo/registry/corrections.toml: what the page says of it. Correction process-command of guizo/registry/corrections.toml: what the page says of it."
 
 [[divergence]]
 paths = [
@@ -947,7 +947,6 @@ reason = "Correction float-suffix of guizo/registry/corrections.toml: its tests.
 [[divergence]]
 paths = [
   "antt/crates/antt-elab/clippy.toml",
-  "antt/crates/antt-elab/src/scope/exports.rs",
   "antt/crates/antt-elab/src/session/checking.rs",
   "antt/crates/antt-elab/src/session/entry.rs",
   "antt/crates/antt-elab/src/session/reports.rs",
@@ -1058,7 +1057,7 @@ reason = "Tests by AlxcBTW, of two programs that the compiler refuses, and that 
 [[divergence]]
 path = "rattle/docs/THREAT_MODEL_DETAILS.md"
 kind = "modified"
-reason = "Corrections contract-patterns, long-tuple-default, deref-move, builtin-tail, array-pattern-drops, generic-future-constants, derive-order, macro-names, borrowed-constants, renamed-derive, named-impl-lifetimes, names-in-constants, hidden-alternatives, pointer-casts, empty-texts, own-nth, reference-paths, constant-patterns, transmuted-signatures, test-names, closure-results and derived-projections of guizo/registry/corrections.toml: the faults are off the list, or the page says what is left of them. Tests by AlxcBTW, of two programs that the compiler refuses, and that the list of known faults had as faults. They were taken from https://github.com/openrattleorg/rattle/commit/0a76f90d0f78e3d441ce2582e5befb1b955104df and https://github.com/rattle-foundation/rattle/commit/1936d5fac450c7b0734eacdba587b99b8d65c5c0. Correction constant-values of guizo/registry/corrections.toml: what the page says of it. Correction untyped-theorems of guizo/registry/corrections.toml: what the page says of it. Correction axiom-lists of guizo/registry/corrections.toml: what the page says of it."
+reason = "Corrections contract-patterns, long-tuple-default, deref-move, builtin-tail, array-pattern-drops, generic-future-constants, derive-order, macro-names, borrowed-constants, renamed-derive, named-impl-lifetimes, names-in-constants, hidden-alternatives, pointer-casts, empty-texts, own-nth, reference-paths, constant-patterns, transmuted-signatures, test-names, closure-results and derived-projections of guizo/registry/corrections.toml: the faults are off the list, or the page says what is left of them. Tests by AlxcBTW, of two programs that the compiler refuses, and that the list of known faults had as faults. They were taken from https://github.com/openrattleorg/rattle/commit/0a76f90d0f78e3d441ce2582e5befb1b955104df and https://github.com/rattle-foundation/rattle/commit/1936d5fac450c7b0734eacdba587b99b8d65c5c0. One of the two lines is back, and narrower: the compiler refuses the impls of the test, `AsRef<[u8]>` and `AsRef<str>`, but not `AsRef<[u8]>` and `AsRef<&[u8]>`. Correction constant-values of guizo/registry/corrections.toml: what the page says of it. Correction untyped-theorems of guizo/registry/corrections.toml: what the page says of it. Correction axiom-lists of guizo/registry/corrections.toml: what the page says of it."
 
 [[divergence]]
 path = "rattle/tests/dialect/README.md"
@@ -1520,3 +1519,101 @@ paths = [
 ]
 kind = "modified"
 reason = "Correction inline-words of guizo/registry/corrections.toml: a malformed or repeated `#[inline]` is refused."
+
+[[divergence]]
+paths = [
+  "rattle/compiler/backend/abi/ffi/README.md",
+  "rattle/compiler/backend/codegen/src/program.rt",
+  "rattle/compiler/backend/runtime/src/lib.rt",
+  "rattle/compiler/cli/rattle/src/sources.rt",
+  "rattle/compiler/cli/src/messages.rt",
+  "rattle/library/std/BUILD.bazel",
+  "rattle/library/std/README.md",
+  "rattle/library/std/src/os.rt",
+  "rattle/library/std/src/os/unix.rt",
+  "rattle/library/third_party/rust/std/src/process.rt",
+]
+kind = "modified"
+reason = "Correction process-command of guizo/registry/corrections.toml: a program can start another one, in a build without a theorem."
+
+[[divergence]]
+paths = [
+  "rattle/compiler/backend/runtime/src/unproved_calls.rt",
+  "rattle/library/std/src/os/unix/process.rt",
+  "rattle/library/std/src/os/unproved.rt",
+  "rattle/library/std/src/process/child.rt",
+  "rattle/library/std/src/process/command.rt",
+  "rattle/library/std/src/process/launch.rt",
+  "rattle/library/std/src/process/spawn.rt",
+  "rattle/library/std/src/process/status.rt",
+]
+kind = "added"
+reason = "Correction process-command of guizo/registry/corrections.toml: a program can start another one, in a build without a theorem."
+
+[[divergence]]
+paths = [
+  "rattle/library/std/tests/system/commands/BUILD.bazel",
+  "rattle/library/std/tests/system/commands/expected.txt",
+  "rattle/library/std/tests/system/commands/src/main.rs",
+  "rattle/library/std/tests/system/process/BUILD.bazel",
+  "rattle/library/std/tests/system/process/expected.txt",
+  "rattle/library/std/tests/system/process/src/main.rs",
+  "rattle/tests/ffi/failed_start/BUILD.bazel",
+  "rattle/tests/ffi/failed_start/expected.txt",
+  "rattle/tests/ffi/failed_start/src/main.rt",
+  "rattle/tests/unproved/outside_calls/BUILD.bazel",
+  "rattle/tests/unproved/outside_calls/src/main.rt",
+]
+kind = "added"
+reason = "Correction process-command of guizo/registry/corrections.toml: its tests."
+
+[[divergence]]
+path = "antt/crates/antt-elab/src/scope/late_lines.rs"
+kind = "modified"
+reason = "Correction R101 of guizo/registry/corrections.toml: a `use` line that goes through a type's name brings a constructor by its own name alone. Correction R111 of guizo/registry/corrections.toml: a `use` line below the header is refused when a line that brings every name covered its first name, and a library has that name."
+
+[[divergence]]
+path = "antt/crates/antt-elab/tests/use_through_type_name.rs"
+kind = "added"
+reason = "Correction R101 of guizo/registry/corrections.toml: its tests."
+
+[[divergence]]
+paths = [
+  "antt/crates/antt-elab/src/matter/scope.rs",
+  "antt/crates/antt-elab/src/scope.rs",
+]
+kind = "modified"
+reason = "Correction R111 of guizo/registry/corrections.toml: a `use` line below the header is refused when a line that brings every name covered its first name, and a library has that name."
+
+[[divergence]]
+path = "antt/crates/antt-elab/src/scope/exports.rs"
+kind = "modified"
+reason = "Correction C104 of guizo/registry/corrections.toml: the axioms of a module that is passed on whole are listed. Correction R111 of guizo/registry/corrections.toml: a `use` line below the header is refused when a line that brings every name covered its first name, and a library has that name."
+
+[[divergence]]
+path = "antt/crates/antt-elab/tests/glob_row_named_like_library.rs"
+kind = "added"
+reason = "Correction R111 of guizo/registry/corrections.toml: its tests."
+
+[[divergence]]
+paths = [
+  "antt/docs/elaborator/codes/Scope-d-l.md",
+  "antt/docs/packaging.md",
+]
+kind = "modified"
+reason = "Correction R111 of guizo/registry/corrections.toml: what the page says of it."
+
+[[divergence]]
+path = "antt/crates/antt-elab/tests/mounted_behind_applied_module.rs"
+kind = "added"
+reason = "Correction R131 of guizo/registry/corrections.toml: its tests."
+
+[[divergence]]
+path = "antt/crates/antt-elab/src/tests/blocks_scope.rs"
+kind = "modified"
+reason = "Correction E307 of guizo/registry/corrections.toml: its tests."
+
+[[divergence]]
+path = "antt/docs/surface-syntax.md"
+kind = "modified"
+reason = "Correction E307 of guizo/registry/corrections.toml: what the page says of it."
