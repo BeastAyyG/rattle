@@ -36,7 +36,7 @@ import build  # noqa: E402
 import changes  # noqa: E402
 import preview  # noqa: E402
 import programs  # noqa: E402
-from guizo_tools import corrections, records  # noqa: E402
+from guizo_tools import corrections, everyday, records  # noqa: E402
 from preview import ANSWERS, stand_in  # noqa: E402
 from wording import Unfit  # noqa: E402
 
@@ -548,6 +548,19 @@ class Programs(unittest.TestCase):
         named = [it for group in listed for names, _, _ in group.rows for it in names]
         self.assertEqual(sorted(named), sorted(it.parent.parent.name for it in ROOT.glob("guizo/programs/*/src/main.rt")))
         self.assertEqual(sum(it.refused for it in listed), len(records.newest(ROOT, "programs")[1]["mistakes"]))
+
+    def test_every_everyday_program_has_the_name_of_who_wrote_it(self) -> None:
+        listed, _ = everyday.read(ROOT)
+        page = programs.by_everyone()
+        self.assertEqual(page.count("<li "), len(listed))
+        for it in listed:
+            self.assertIn(f'">{it.by}</a></p><h2><code>{it.name}</code>', page)
+
+    def test_an_everyday_program_that_cannot_be_read_is_an_error(self) -> None:
+        with tempfile.TemporaryDirectory() as place:
+            Path(place, "guizo/everyday/empty").mkdir(parents=True)
+            with self.assertRaisesRegex(Unfit, "main.rs is missing"):
+                programs.by_everyone(Path(place))
 
     def test_the_examples_have_the_code_and_every_mistake(self) -> None:
         told = programs.texts()

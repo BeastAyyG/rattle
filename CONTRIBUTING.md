@@ -2,6 +2,10 @@
 
 Guizo is a young fork of Rattle, and a change from you is welcome, whether you write it by hand or with an AI agent. Most of what is open needs no compiler. Where one is needed, [one command](https://guizo-lang.org/install/) installs it, and `guizo bazel` puts it in a checkout, so nobody has to build it first.
 
+## The shortest way in
+
+If you know Rust, write [an everyday program](guizo/everyday/README.md): 30 to 300 lines of ordinary Rust that do something you like. It takes a browser, and nothing to install. The checks build it with `rustc` and with Guizo, and it stands on [the page of the programs](https://guizo-lang.org/programs/) with your name. If Guizo refuses it, you found a fault, and that is worth as much.
+
 ## Your first pull request
 
 1. **Pick one thing.** A [good first issue](https://github.com/cfigueiroa/guizo/labels/good%20first%20issue) says what happens today, which files to change, and how to see that it is done. Write a comment there, so that nobody does it twice. A mistake that you found yourself is as good.
@@ -42,7 +46,8 @@ Guizo is a young fork of Rattle, and a change from you is welcome, whether you w
 | Python or shell | [The tools](guizo/tools) that check the project, and [the command `guizo`](guizo/toolchain/README.md) | Seldom |
 | Writing | [The documents](guizo/docs/STATUS.md): a step that is missing, a word that nobody explained, a claim without a source | Seldom |
 | HTML, CSS, JavaScript | [The site](guizo/site/README.md), with a checker of proofs that runs in the browser | No |
-| Rust | [The programs](guizo/programs/README.md): one more example with a promise and its proof | Yes, the one that installs with one command |
+| Rust | [The everyday programs](guizo/everyday/README.md): one more, of what you like | No |
+| Rust, and you want to prove something | [The programs](guizo/programs/README.md): one more example with a promise and its proof | Yes, the one that installs with one command |
 | Proofs | [What is known to be wrong](guizo/docs/KNOWN_LIMITATIONS.md) with the checker, and what other forks did about it | It depends on the fault |
 
 ## Before a larger change

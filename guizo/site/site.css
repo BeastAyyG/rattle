@@ -238,13 +238,14 @@ main > .demo { padding-top: clamp(2.4rem, 5vw, 4.2rem); }
 /* The programs hang from a cord, as the booklets do at a fair */
 
 .cord ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 2.6rem 1.6rem; }
+.cord * + ul { margin-top: 1.8rem; }
 .cord li { position: relative; display: grid; padding-top: 1.5rem; }
 .cord li::before { content: ""; position: absolute; top: 0.45rem; left: -0.85rem; right: -0.85rem; height: 3px; background: var(--text); }
 .cord li::after { content: ""; position: absolute; top: 0; left: 50%; width: 0.8rem; height: 2.3rem; margin-left: -0.4rem; background: var(--text); border: 2px solid var(--leaf); clip-path: polygon(12% 0, 88% 2%, 100% 100%, 58% 98%, 50% 52%, 42% 100%, 0 97%); }
 .cord article { --paper: var(--cover); position: relative; padding: 1.7rem 1.35rem 1.3rem; background: var(--cover); color: var(--print); }
 .cord article::before { content: ""; position: absolute; inset: 0.45rem; border: 2px solid currentColor; pointer-events: none; }
 .cord .kind { font-weight: 600; }
-.cord h2 { margin: 0.35rem 0 0.8rem; font-size: 1.5rem; line-height: 1.1; }
+.cord article h2 { margin: 0.35rem 0 0.8rem; font-size: 1.5rem; line-height: 1.1; }
 .cord h2 code { display: block; font: inherit; }
 .cord .small { margin-top: 0.9rem; color: inherit; }
 .bars { margin-top: 1.4rem; }
