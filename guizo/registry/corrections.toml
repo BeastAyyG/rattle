@@ -1152,6 +1152,30 @@ tests = "//tests/prover/axioms/classical:listed_test"
 fails = ["//tests/prover/axioms/classical:listed_test the list of axioms does not name its executable"]
 
 [[correction]]
+id = "function-any"
+fault = "In the base's own list of known faults: rattle/tests/dialect/README.md, line 263 there."
+title = "A function without an id"
+part = "The compiler"
+base = "In Rust the type of a function, or of a closure, is `Any`, so a map can have it as a key. The base refused both."
+here = "The name of a function that is passed as a value has an id and a name, and so has a closure of a function without generic parameters. The uses of a name in one function share an id. Those in two functions do not yet."
+credit = "The correction, its proofs and its tests are by noler-projects, of Open Rattle."
+author = "noler-projects"
+from = [
+  "https://github.com/openrattleorg/rattle/commit/a7a30fab9a9c58b7edce3394576ff10f69255025",
+  "https://github.com/openrattleorg/rattle/commit/7ec75e8007bd18f580124f8a52d8b3bc8372187a",
+  "https://github.com/openrattleorg/rattle/commit/e675a6501864145c9c67866738bf25a109310b82",
+  "https://github.com/openrattleorg/rattle/commit/ff2e10c9331a343dceff3ecdb7dbc0ad2804a0dc",
+  "https://github.com/openrattleorg/rattle/commit/3045a1a7178dd5d8765b67c3896f4bbb8af9613d",
+  "https://github.com/openrattleorg/rattle/commit/3a2447e4ff152e4d13fb1a7140ca5ec42c53c8d5",
+]
+patch_ids = ["40a341df6c42ff651598c4b42dc1d800692da43d", "9ebe8cadb2f482b33fd0a935217cb82f513c0b53", "47bdef32f0019e16d94f7138c0c71b7b57bef402", "ad60459296391425f6372f411099da8f5cf3b36b", "357f2f4d537115037b5a5eff1312ce997fa47c23", "54d0c8a762ca7e432bd67ec549b5232beee429c0"]
+changed = "Without the changes to the folder stack, and without those to tests that are not here."
+commit = "1690015e07f292826dfbb82a7fd9d701f95506b6"
+asks = "bazel"
+tests = "//tests/dialect/function_ids:function_ids_test //tests/errors:traits/any_test"
+fails = ["//tests/dialect/function_ids:function_ids_test doesn't implement `Any`"]
+
+[[correction]]
 id = "process-command"
 fault = "Issue 157 of this repository: no program could start another one."
 title = "No program could start another"
