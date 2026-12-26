@@ -19,7 +19,7 @@ Most of this is not our work. Of the 106 that work, 83 came with Rattle, which A
 | Run | What it is |
 |---|---|
 | [original-tests](https://github.com/cfigueiroa/guizo/actions/runs/51818159304) | Rattle's own tests, with the compiler that the site offers. [Record](../measurements/original-tests-run-51818159304.json) |
-| [antt-suite](https://github.com/cfigueiroa/guizo/actions/runs/51762147114) | The tests of AnTT, the checker. [Record](../measurements/antt-suite-run-51762147114.json) |
+| [antt-suite](https://github.com/cfigueiroa/guizo/actions/runs/51919171606) | The tests of AnTT, the checker. [Record](../measurements/antt-suite-run-51919171606.json) |
 | [programs](https://github.com/cfigueiroa/guizo/actions/runs/51729082800) | The programs of `guizo/programs`, proved and compared with others. [Record](../measurements/programs-run-51729082800.json) |
 | [toolchain](https://github.com/cfigueiroa/guizo/actions/runs/51855876187) | The compiler, installed and used as its page says. [Record](../measurements/toolchain-run-51855876187.json) |
 | [stack](https://github.com/cfigueiroa/guizo/actions/runs/51841229286) | The libraries of `guizo/stack`, tested and not proved. [Record](../measurements/stack-run-51841229286.json) |
@@ -119,7 +119,7 @@ Most of this is not our work. Of the 106 that work, 83 came with Rattle, which A
 | Atomics | works | [`//tests/library/threads:atomics_test`](../../rattle/tests/library/threads/atomics.rt) | [Rattle](https://github.com/anthropics/rattle) | |
 | Thread locals | works | [`//tests/library/locals:plain_test`](../../rattle/tests/library/locals/plain.rt) | [Rattle](https://github.com/anthropics/rattle) | |
 | How many processors there are | works | [`//library/std/tests/system/processors:processors_test`](../../rattle/library/std/tests/system/processors/src/main.rt) | [Rattle](https://github.com/anthropics/rattle) | |
-| Starting another program | not yet | [what says so](../../rattle/library/std/README.md) | | There is no `Command`. `run_with_limit` does it by calling C. |
+| Starting another program | not yet | [what says so](../../rattle/library/std/README.md) | | `Command` is in the sources, and not yet in a compiler to download. It takes a build with `--unproved`. `run_with_limit` starts a program by calling C, and has a verdict. |
 | `mmap` and `io_uring` | not yet | [what says so](../../rattle/docs/REFERENCE.md) | | |
 
 ## Networking
