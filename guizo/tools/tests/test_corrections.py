@@ -243,6 +243,13 @@ class HistoryTest(unittest.TestCase):
         ):
             self.assertIn(words, "\n".join(corrections.check(self.root, taken, reasons | changed, self.base)))
 
+    def test_what_the_fork_writes_of_itself_is_no_part_of_a_correction(self):
+        page = "guizo/docs/COUNTED.md"
+        base, made = self.history({LIB: lib(), page: "31 lines\n"}, {LIB: lib(E1=3), page: "32 lines\n"})
+        taken = self.entry("E1", made)
+        self.assertEqual(corrections.check(self.root, [taken], {LIB: reason("E1")}, base), [])
+        self.assertEqual(corrections.without(self.root, taken), {LIB: lib().encode()})
+
     def test_a_file_that_is_as_in_the_base_again_needs_no_reason(self):
         base, first, second = self.history(
             {LIB: lib(), OTHER: "as it was\n"},
