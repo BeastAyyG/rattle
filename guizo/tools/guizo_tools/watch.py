@@ -47,13 +47,30 @@ def build_query(repos: list[str]) -> str:
     return "query { " + " ".join(parts) + " }"
 
 
+def _not_found(payload: dict) -> set[str]:
+    """The aliases that the forge says it did not find. Any other error is about the request, which it refused, and
+    says nothing about a repository: it is raised with the forge's own words."""
+    missing: set[str] = set()
+    for error in payload.get("errors") or []:
+        path = error.get("path") or []
+        if error.get("type") == "NOT_FOUND" and len(path) == 1:
+            missing.add(path[0])
+        else:
+            kind = f"{error['type']}: " if error.get("type") else ""
+            raise RuntimeError(f"the forge refused the request: {kind}{error.get('message') or 'no message'}")
+    return missing
+
+
 def parse_response(repos: list[str], payload: dict) -> dict[str, dict]:
-    """Turns a response into one flat record per repository. A missing one has exists = False."""
+    """Turns a response into one flat record per repository. One that the forge did not find has exists = False."""
+    missing = _not_found(payload)
     data = payload.get("data") or {}
     records: dict[str, dict] = {}
     for index, repo in enumerate(repos):
         node = data.get(f"r{index}")
         if not isinstance(node, dict):
+            if f"r{index}" not in missing:
+                raise RuntimeError(f"the forge answered nothing about {repo}: {payload.get('message') or 'it gave no reason'}")
             records[repo] = {"exists": False}
             continue
         branch = node.get("defaultBranchRef") or {}

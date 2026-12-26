@@ -13,6 +13,12 @@ script: faults.js
 <main id="content" class="shed">
 <nav class="stem" id="stem" aria-label="The rattle">{{rattle}}</nav>
 <div class="entries">
+<details class="names">
+<summary>All {{count}} faults by name</summary>
+<ol>
+{{fault_names}}
+</ol>
+</details>
 {{fault_entries}}
 <section class="next">
 <h2>Tests alone</h2>
