@@ -772,8 +772,8 @@ area = "system"
 name = "Starting another program"
 state = "not yet"
 file = "rattle/library/std/README.md"
-shows = "There is no `Command`"
-note = "There is no `Command`. `run_with_limit` does it by calling C."
+shows = "No verdict covers a program that uses `Command`"
+note = "`Command` is in the sources, and not yet in a compiler to download. It takes a build with `--unproved`. `run_with_limit` starts a program by calling C, and has a verdict."
 
 [[feature]]
 area = "system"

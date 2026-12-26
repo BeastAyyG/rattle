@@ -4,6 +4,10 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ## Unreleased
 
+### Added
+
+- `std::process::Command`, with `Child`, `Stdio`, `Output` and `ExitStatus`: a program can start another one, give it an input, read what it writes, wait for it and end it. It takes a build with `--unproved`, because the model of Linux says nothing about a second process, and a build that asks for a verdict refuses such a program and says why. AlxcBTW and Justin Leitgeb, of the Rattle Foundation, wrote it. The next compiler to download will have it.
+
 ## 0.1.0-alpha.5, of 2026-12-25
 
 The fifth compiler to download, with three more corrections, 64 in all, and with `guizo test`.
