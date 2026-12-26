@@ -192,3 +192,13 @@ text = "Six contracts have to refuse a function with a mistake in it. [The tests
 files = [
   "rattle/tests/programs/variants.sh",
 ]
+
+[[tests]]
+text = "The checker comes out with the same bytes from any folder, and a script builds it without the compiler. [The change](https://github.com/cfigueiroa/guizo/pull/205) is by 4lxn, who first proposed it to Rattle."
+files = [
+  "antt/README.md",
+  "rattle/bootstrap.sh",
+  "rattle/bootstrap/antt.sh",
+  "rattle/bootstrap/for-musl.sh",
+  "rattle/bootstrap/steps.sh",
+]

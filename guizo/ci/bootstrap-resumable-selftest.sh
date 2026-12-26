@@ -43,7 +43,7 @@ behave() {
 build_antt() {
   behave 0
   mkdir -p build/cargo
-  echo "$*" > build/cargo/antt
+  echo "antt${*:+ $*}" > build/cargo/antt
 }
 compile() {
   behave 1
@@ -279,6 +279,16 @@ run given
 expect_status given 0 "a run without a given compiler after one with it"
 expect_events given "a run without a given compiler starts over" "stage1-work fresh" "plan starting at stage 1" "${stages[@]}"
 expect_stage1 none antt "a run without a given compiler"
+
+# Where the sources have antt.sh, build_antt is given the name of the package first.
+touch "$work/given/rattle/bootstrap/antt.sh"
+run given
+expect_status given 0 "sources with antt.sh"
+expect_stage1 none "antt antt" "sources with antt.sh"
+run given GIVEN_COMPILER="$work/compiler-one"
+expect_status given 0 "sources with antt.sh and a given compiler"
+expect_stage1 "unit of one for compiler/cli/bootstrap" "antt $light" "sources with antt.sh and a given compiler"
+echo "ok: build_antt is given the package where it takes one"
 
 # A given compiler that is no program, or that this script could clear, is refused and left alone.
 echo text > "$work/no-program"

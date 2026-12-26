@@ -74,11 +74,15 @@ image_file=${image:?bootstrap/steps.sh no longer sets image}
 # process, so that it can be timed and stopped as a whole.
 case ${1:-} in
   --stage0)
+    # Here build_antt takes the name of a package first, since pull request 205, which added antt.sh.
+    # The sources of the base, which this script builds too, have neither.
+    package=()
+    if [ -e bootstrap/antt.sh ]; then package=(antt); fi
     # Upstream's options for a given compiler, since AnTT then does not build stage 1.
     if [ -n "$given" ]; then
-      build_antt antt --config profile.release.lto=false --config profile.release.codegen-units=16
+      build_antt "${package[@]}" --config profile.release.lto=false --config profile.release.codegen-units=16
     else
-      build_antt antt
+      build_antt "${package[@]}"
     fi
     generate_sources
     bootstrap/mounts/generate.sh
