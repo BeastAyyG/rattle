@@ -22,7 +22,7 @@ sys.path[:0] = [str(SITE), str(ROOT / "guizo/tools")]
 
 import woodcut  # noqa: E402
 from changes import addressed  # noqa: E402
-from guizo_tools import figures, records  # noqa: E402
+from guizo_tools import everyday, figures, records  # noqa: E402
 from wording import FORGE, Unfit, day, file_link, load, painted, prose, run_link, typeset  # noqa: E402
 
 
@@ -239,6 +239,20 @@ def booklets(root: Path = ROOT) -> str:
                 f'<li data-paper="{group.paper}"><article><p class="kind">{escape(group.kind)}</p><h2>{code}</h2><p>{prose(addressed(does, "guizo/programs"))}.</p><p class="small">{links}</p></article></li>'
             )
     return "".join(parts)
+
+
+def by_everyone(root: Path = ROOT) -> str:
+    """The everyday programs as booklets, each with the name of who wrote it."""
+    listed, wrong = everyday.read(root)
+    if wrong:
+        raise Unfit("; ".join(wrong))
+    papers = ("orange", "blue", "yellow", "green", "pink")
+    return "".join(
+        f'<li data-paper="{papers[k % len(papers)]}"><article><p class="kind">By <a href="{FORGE.rsplit("/", 2)[0]}/{escape(it.by)}">{escape(it.by)}</a></p><h2><code>{escape(it.name)}</code></h2>'
+        f'<p>{prose(it.does)}</p><p class="small">{file_link(f"{everyday.FOLDER}/{it.name}/main.rs", f"Its {it.lines} lines")}'
+        f'{". Guizo refuses it, and should not" if it.refused else ""}</p></article></li>'
+        for k, it in enumerate(listed)
+    )
 
 
 def bars(root: Path = ROOT) -> str:

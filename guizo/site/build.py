@@ -403,6 +403,7 @@ def build(output: Path, checkers: Checkers, answers: dict, commit: str, run: str
         "claims_all": claims(proved, 2),
         **programs.pieces(),
         "booklets": programs.booklets(),
+        "everyday": programs.by_everyone(),
         "bars": programs.bars(),
         "changes": changes.page(),
         "versions": changes.contents(),

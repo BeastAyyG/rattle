@@ -146,6 +146,15 @@ script: home.js copy.js demos.js
 <p class="onward"><a class="act" href="faults/">See all {{count}}</a></p>
 </section>
 
+<section class="build" aria-labelledby="yours">
+<h2 id="yours">Your turn</h2>
+<div>
+<p>The people who wrote a compiler wrote most of its tests too, and they did not think of what you will think of. So write 30 lines of ordinary Rust or more, that do something you like, on the page of the forge. There is nothing to install.</p>
+<p>Two compilers build it, <code>rustc</code> and Guizo, and both have to print the same. Guizo proves first that it is safe, with no work of yours. If it refuses your program, you found a fault, and that is worth as much.</p>
+<p class="acts"><a class="act" href="{{forge}}/blob/main/guizo/everyday/README.md">Add your program</a> <a class="plain" href="programs/#everyday">See who did</a></p>
+</div>
+</section>
+
 <section class="sheet" aria-labelledby="holds">
 <h2 id="holds">What holds today</h2>
 {{claims_home}}
