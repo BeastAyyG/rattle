@@ -4,6 +4,10 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ## Unreleased
 
+### Added
+
+- The checker AnTT can be built on a Mac with Apple silicon and on Linux on ARM64, and [a page](guizo/docs/ANTT_ON_A_MAC.md) says how. A workflow asks for it on Linux on each change of the checker, and on macOS by hand. [TESTING.md](guizo/docs/TESTING.md#antt-on-arm64) says what it has shown: all tests pass on Linux on ARM64, and on macOS some failed and some are not measured yet. The proved kernel runs on macOS too. The changes for this are by noler-projects, Liam Harris and Alec Fritsch, of [Open Rattle](https://github.com/openrattleorg/rattle), and [policy.toml](guizo/registry/policy.toml) names the commit of each. The compiler still runs on x86-64 Linux alone.
+
 ### Changed
 
 - One more fault that the base lists itself is corrected, 65 in all: the type of a function, or of a closure, is `Any`, so a map can have it as a key. The base refused both. The uses of a name in one function share an id, and those in two functions do not yet. noler-projects, of Open Rattle, wrote the correction, its proofs and its tests. The compiler to download does not have it yet.
