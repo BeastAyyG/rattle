@@ -118,7 +118,7 @@ A row counts as working only when a test in this repository uses it and passed i
 ## Do not take our word for it
 
 - **The same bytes, twice.** Two machines built the compiler that you download, and it came out equal. [Both runs, and what they began with](https://guizo-lang.org/install/#before)
-- **None failed.** The compiler that you download passed all 4,493 of Rattle's own tests, in [a public run](../guizo/docs/TESTING.md#what-runs-when-someone-asks-for-the-original-tests). The checker has 9,841 more, and passed them too.
+- **None failed.** The compiler that you download passed all 4,493 of Rattle's own tests, in [a public run](../guizo/docs/TESTING.md#what-runs-when-someone-asks-for-the-original-tests). The checker has 9,866 more, and passed them too.
 - **It guards itself.** [A tool proved in Guizo](../guizo/programs/README.md) checks every change made to Guizo.
 - **Every claim has a receipt.** [The status](../guizo/docs/STATUS.md) gives its evidence and a label, down to "unknown".
 
