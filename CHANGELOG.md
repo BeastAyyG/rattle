@@ -11,7 +11,7 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ### Changed
 
-- The example `shape_report` no longer gives zero for the area of a triangle with two very long sides and a short one. JehadurRE wrote the change.
+- One more fault that the base lists itself is corrected, 65 in all: the type of a function, or of a closure, is `Any`, so a map can have it as a key. The base refused both. The uses of a name in one function share an id, and those in two functions do not yet. noler-projects, of Open Rattle, wrote the correction, its proofs and its tests. The compiler to download does not have it yet.
 
 ### Fixed
 
