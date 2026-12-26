@@ -1,6 +1,7 @@
 #!/bin/bash
 # Copyright 2026 Anthropic PBC
 # SPDX-License-Identifier: Apache-2.0
+# Modified by the Guizo project: pull request 205, by 4lxn.
 
 # Cargo runs its compiler through this. It builds even build scripts for musl, since the toolchain has
 # that library and its linker. The machine's own would need a C compiler.

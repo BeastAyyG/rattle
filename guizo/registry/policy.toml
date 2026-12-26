@@ -1338,3 +1338,18 @@ reason = "Correction untyped-theorems of guizo/registry/corrections.toml: tests 
 path = "rattle/compiler/cli/rattle/src/proofs.rt"
 kind = "modified"
 reason = "Correction untyped-theorems of guizo/registry/corrections.toml: the theorem of a library asks for `--then-typing`. Correction axiom-lists of guizo/registry/corrections.toml: a list of axioms names its executable."
+
+[[divergence]]
+paths = [
+  "antt/README.md",
+  "rattle/bootstrap.sh",
+  "rattle/bootstrap/for-musl.sh",
+  "rattle/bootstrap/steps.sh",
+]
+kind = "modified"
+reason = "Pull request 205 of this repository, by 4lxn, who first proposed it upstream as pull request 252: the checker comes out with the same bytes from any folder, and a script builds it alone."
+
+[[divergence]]
+path = "rattle/bootstrap/antt.sh"
+kind = "added"
+reason = "Pull request 205 of this repository, by 4lxn, who first proposed it upstream as pull request 252: the checker comes out with the same bytes from any folder, and a script builds it alone."

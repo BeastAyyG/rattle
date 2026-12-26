@@ -76,9 +76,9 @@ case ${1:-} in
   --stage0)
     # Upstream's options for a given compiler, since AnTT then does not build stage 1.
     if [ -n "$given" ]; then
-      build_antt --config profile.release.lto=false --config profile.release.codegen-units=16
+      build_antt antt --config profile.release.lto=false --config profile.release.codegen-units=16
     else
-      build_antt
+      build_antt antt
     fi
     generate_sources
     bootstrap/mounts/generate.sh

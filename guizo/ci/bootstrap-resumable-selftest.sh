@@ -43,7 +43,7 @@ behave() {
 build_antt() {
   behave 0
   mkdir -p build/cargo
-  echo "antt${*:+ $*}" > build/cargo/antt
+  echo "$*" > build/cargo/antt
 }
 compile() {
   behave 1

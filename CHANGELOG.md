@@ -11,6 +11,8 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 - An async runtime on one thread, `runtime`: tasks that wait for a clock, for TCP and UDP sockets and for each other, with `select!` for futures of different kinds. It comes from Open Rattle, where noler-projects, willchristophersander, AlxcBTW and Alec Fritsch wrote it. The UDP sockets and `select!` are ours. It is tested and not proved, but for its queue of tasks. With this compiler, a task that panics ends the whole program ([page](guizo/stack/runtime/README.md)).
 - `guizo test`, `guizo bench`, `guizo coverage` and `guizo fuzz`, which run the tests of a program, time it, show which lines ran, and look for inputs that crash it. None of them proves anything, and each says so. They are `cargo rattle` of [Open Rattle](https://github.com/openrattleorg/rattle), with its tests, changed to work with this compiler, and `cargo-guizo` beside them has its commands for packages. They work with `v0.1.0-alpha.4` too, from a checkout ([page](guizo/cargo/README.md)).
 
+- `rattle/bootstrap/antt.sh`, which builds the checker by itself, without the compiler, and prints the sums of its bytes. They are the same from any folder, so anyone can build the checker of a commit again and compare. 4lxn wrote it. The workflow `antt-alone` builds it in two folders, on two machines, and compares the bytes.
+
 ### Changed
 
 - Three more faults that the base lists itself are corrected, 64 in all. All three are about what a step of the compiler says of its files, and each has a test that fails without its correction. AlxcBTW, of the Rattle Foundation, wrote the corrections. The compiler to download does not have them yet. In short:
