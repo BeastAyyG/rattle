@@ -1,5 +1,7 @@
 # Libraries, imports and the build
 
+<!-- Modified by the Guizo project: correction R111 of guizo/registry/corrections.toml. -->
+
 §1 (imports), §2.2 (libraries, the tree of modules, the project file) and §4.3a (the checked-module artifact and the cache) describe AnTT as built.
 The Bazel integration (§3) is not built.
 §4.1 and §4.2 say what an artifact must and must not contain, and §4.4 how much cutoff it buys; proposals are marked as such.

@@ -1,5 +1,7 @@
 # AnTT surface syntax
 
+<!-- Modified by the Guizo project: correction E307 of guizo/registry/corrections.toml. -->
+
 *AnTT's elaborator (`elaborator/s1-pipeline.md` names its crates) reads this language and lowers it to the kernel's core. §1 is a page of examples; §2 has the rules that need words; §3 has what is deliberately absent, and eight settled questions. "elaborator §4.13" means `elaborator/s4-…`, and "matches §11.3" means `elaborator/matches/s11.md`. Names follow one convention (types UpperCamelCase, constructors and all else snake case).*
 
 **The design** is roughly a minimal Agda with some rough edges sanded off. A match needs no auxiliary definition, since `elim` is an expression, and there is no `with`. Keywords have no ASCII alternatives. Σ-types are flat, n-ary and anonymous, with components `.0`, `.1`, `.2`. Declared records are nominal; a record type with no name is structural (§2.2). `data` is recursive and `record` is not. Separators are OCaml's: an optional leading `|`, an optional trailing `;` (§2.1). Cases are written `pattern ↦ body`, so that `→` inside a pattern means only "names its induction hypothesis" (`suc (n → ih)`, redtt's form).

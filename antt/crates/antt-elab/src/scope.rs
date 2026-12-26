@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction R111 of guizo/registry/corrections.toml.
 
 //! Scope checking (spec §3): names to binding sites, application sequences and left-hand
 //! sides through mixfix resolution (§2.4), patterns recognized, implicit structure kept

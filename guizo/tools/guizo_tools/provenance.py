@@ -29,6 +29,7 @@ from pathlib import Path
 KINDS = frozenset({"added", "modified", "deleted"})
 _STATUS = {"A": "added", "M": "modified", "D": "deleted", "T": "modified"}
 _NOTICE_LINE = re.compile(r"copyright|spdx-license-identifier|\(c\)|©", re.IGNORECASE)
+_CODES = re.compile(r"antt/docs/elaborator/codes/([A-Z][A-Za-z]+)(?:-[a-z]-[a-z])?\.md")
 _PROTECTED_NAME = re.compile(r"^(licen[cs]e|notice|copying|copyright|patents)([.-].*)?$", re.IGNORECASE)
 
 
@@ -120,7 +121,15 @@ def is_owned(path: str, owned: tuple[str, ...]) -> bool:
 def notice_of(path: str, text: Callable[[str], str], existed_at_base: Callable[[str], bool]) -> str:
     """The text that has the notice of a modified file. What the compiler has to print for a program that it refuses, and
     what a program has to print, are compared byte for byte, so such a file has no room for one. Its notice stands in the
-    program beside it. That one may be a symbolic link, which git keeps as the path that it leads to."""
+    program beside it. That one may be a symbolic link, which git keeps as the path that it leads to.
+
+    A page of codes is made from the declarations of AnTT, and a test of upstream's fails when it differs from what they
+    make. So its notice stands with the declarations: `Scope-d-l.md` is made from
+    `matter/scope.rs`."""
+    made = _CODES.fullmatch(path)
+    if made:
+        kind = re.sub(r"(?<!^)(?=[A-Z])", "_", made[1]).lower()
+        return text(f"antt/crates/antt-elab/src/matter/{kind}.rs")
     stem, end = posixpath.splitext(path)
     program = stem + ".rt"
     if path.endswith("/expected.txt"):

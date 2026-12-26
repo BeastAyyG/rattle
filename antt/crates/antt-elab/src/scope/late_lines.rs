@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: corrections R101 and R111 of guizo/registry/corrections.toml.
 
 //! `use` lines that are read where declarations are: those among the declarations, and those of the header that give terms to a module or go through a name that such a line brings.
 

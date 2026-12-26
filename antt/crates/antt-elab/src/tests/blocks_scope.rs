@@ -1,5 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
+// Modified by the Guizo project: correction E307 of guizo/registry/corrections.toml.
 
 //! Named blocks in the scope check: names, tables, lines, types beside a block, and applying (docs/elaborator/s3-scope-and-resolution.md).
 

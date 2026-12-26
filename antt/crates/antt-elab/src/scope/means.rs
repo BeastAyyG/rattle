@@ -1,6 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
-// Modified by the Guizo project: correction E269 of guizo/registry/corrections.toml.
+// Modified by the Guizo project: corrections E269, R111 and R131 of guizo/registry/corrections.toml.
 
 //! Where a dotted name begins, and the way down from there: one walk over the graph of names (docs/elaborator/s3-scope-and-resolution.md, §3.5).
 //!

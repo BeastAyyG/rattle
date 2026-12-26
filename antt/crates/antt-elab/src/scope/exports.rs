@@ -1,6 +1,6 @@
 // Copyright 2026 Anthropic PBC
 // SPDX-License-Identifier: Apache-2.0
-// Modified by the Guizo project: correction C104 of guizo/registry/corrections.toml.
+// Modified by the Guizo project: corrections C104 and R111 of guizo/registry/corrections.toml.
 
 //! What a module exports, and what a file has asked of other modules' tables.
 

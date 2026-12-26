@@ -1219,3 +1219,102 @@ fails = [
   "//tests/unproved/outside_calls:outside_calls_test `unproved`",
   "//tests/ffi/failed_start:failed_start_test `Command`",
 ]
+
+[[correction]]
+id = "R101"
+fault = "Fault R101 of upstream's record (antt/docs/soundness-record.md:215), a member of the open class E280."
+unsound = true
+title = "A constructor under another's name"
+anchor = "swapped-constructors"
+part = "The checker"
+base = "A module can pass the constructors of a type on under other names, even with two of them swapped. A line that named a constructor through its type then brought another one than its text says."
+here = "The name behind the type has to be the constructor's own. Another one is refused."
+credit = "The correction and its tests are by manelsen, of Open Rattle."
+author = "manelsen"
+from = [
+  "https://github.com/openrattleorg/rattle/commit/dafec5cd2699b16b81c8110cc74157d988052e4a",
+]
+patch_ids = ["459338be57de7cf75867538a77835687e571a85b"]
+commit = "8d4e05fbbff5371ee866f112310163734b8b36d6"
+tests = "-p antt-elab --test use_through_type_name"
+fails = [
+  "header_dotted_swapped_constructor_is_refused",
+  "header_two_line_swapped_constructor_is_refused",
+  "body_dotted_swapped_constructor_is_refused",
+  "body_two_line_swapped_constructor_is_refused",
+  "renamed_constructor_under_non_constructor_name_is_refused",
+]
+
+[[correction]]
+id = "R111"
+fault = "Fault R111 of upstream's record (antt/docs/soundness-record.md:225), a member of the open class E280."
+unsound = true
+title = "A name that looked like a library"
+anchor = "covered-library"
+part = "The checker"
+base = "A line can bring every name of a module. One of them may be spelled like a library, and a later line that seemed to begin with that library then began with the name. So the text looked as if it said one thing, and meant another."
+here = "Such a line is refused."
+credit = "The correction and its tests are by manelsen, of Open Rattle."
+author = "manelsen"
+from = [
+  "https://github.com/openrattleorg/rattle/commit/216abe26044882838de105685c2e6eee2d891f39",
+  "https://github.com/openrattleorg/rattle/commit/b9cc4b3233606ef808aaca9fe3919c0b2d5a9fca",
+]
+patch_ids = ["7288aac25a21d5357fe40be6349507cbdccfaee5", "e344a4630f20cd597b0b25f7027828e4fe40a271"]
+commit = "0e7c65c23aaa6eea9622a3c332ee8073132eff7e"
+tests = "-p antt-elab --test glob_row_named_like_library"
+fails = [
+  "f2_named_block_in_header_block_position_is_refused",
+  "var_b_named_block_after_declaration_is_refused",
+  "var_c_anonymous_block_is_refused",
+  "var_d_top_level_applied_use_below_declaration_is_refused",
+  "var_e_nested_block_is_refused",
+  "q3_module_import_in_block_is_refused",
+  "dependency_library_covered_by_glob_is_refused",
+  "glob_bringing_data_type_named_like_library_is_refused",
+]
+
+[[correction]]
+id = "R131"
+fault = "Fault R131 of upstream's record (antt/docs/soundness-record.md:245), a member of the open class E280."
+unsound = true
+title = "Arguments that were lost on the way"
+anchor = "lost-arguments"
+part = "The checker"
+base = "A name may be given arguments, and a library may stand behind it. The library got nothing of what the line gave, so AnTT looked its instance up again, and the type was another."
+here = "The arguments are kept on the way, and a use that lacks them is refused."
+credit = "The correction and its tests are by manelsen, of Open Rattle."
+author = "manelsen"
+from = [
+  "https://github.com/openrattleorg/rattle/commit/68af66f813837d90072b99f6f944c662b5fb55d5",
+]
+patch_ids = ["93a0e3c1a4840f0728e0ee83167f175c98019295"]
+commit = "f62dff3cb5e3e3689623555eb2c124545e35ac85"
+tests = "-p antt-elab --test mounted_behind_applied_module"
+fails = [
+  "term_access_to_mounted_parameterized_library_behind_applied_name_is_refused",
+  "header_use_lines_into_mounted_parameterized_library_behind_applied_name_are_refused",
+  "late_use_lines_into_mounted_parameterized_library_behind_applied_name_are_refused",
+]
+
+[[correction]]
+id = "E307"
+fault = "Fault E307 of the record of Open Rattle, which goes on from upstream's. Upstream's own does not have it."
+title = "A name that was taken further down"
+anchor = "taken-below"
+part = "The checker"
+base = "Inside a block with a name, a name counts from the line that takes it, and a use above that line is refused. A record that is opened with `open … use *` was left out of that rule. So a line that was added below could change what a statement above it says, and with an allowed axiom that gave a proof of a false statement."
+here = "The record lends no name that a later line takes, and the refusal says which line that is."
+credit = "Found by manelsen. The correction and its tests are by noler-projects. Both are of Open Rattle."
+author = "noler-projects"
+from = [
+  "https://github.com/openrattleorg/rattle/commit/8400ea6c20979dabb88f4c5638bdd9d268927682",
+  "https://github.com/openrattleorg/rattle/commit/af0c248a4cde768296428e99c3b4f8e154d216b6",
+]
+patch_ids = ["156c307fcfdb0e258fc165858aac7090d8e99b5c", "5e311f985c2119d6766a7327c24e5953ba92720d"]
+changed = "The pages that count the faults of Open Rattle stay outside."
+commit = "690486184885a5c0605ef84346dd7007ff136dc8"
+tests = "-p antt-elab --lib tests::blocks_scope"
+fails = [
+  "tests::blocks_scope::each_case_gets_its_verdict_with_a_cache_and_without",
+]

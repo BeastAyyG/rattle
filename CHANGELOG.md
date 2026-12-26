@@ -16,6 +16,11 @@ Changes of the Guizo fork. The base, Rattle, has no changelog and no release. Th
 
 ### Fixed
 
+- AnTT reads four kinds of text as its own rules say. From each of the four somebody had drawn a proof of a false statement, where the text stands under an axiom that is allowed. manelsen, of Open Rattle, corrected the first three and found the last, which noler-projects, also of Open Rattle, corrected:
+  - A line that names a constructor through its type brings the constructor of that name, and not another that a module passed on under it. This is fault R101 of upstream's record.
+  - A line that seems to begin with a library, and begins with a name of the same spelling, is refused. This is fault R111 of upstream's record.
+  - A library that stands behind a name gets the arguments that the name was given. This is fault R131 of upstream's record.
+  - A record that is opened inside a block lends no name that a later line of the block takes. Upstream's record does not have this one. In that of Open Rattle it is fault E307.
 - The compiler refuses an `#[inline]` that is malformed or that a function has twice. By anudeep2710, in [pull request 210](https://github.com/cfigueiroa/guizo/pull/210).
 
 ## 0.1.0-alpha.5, of 2026-12-25
