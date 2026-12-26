@@ -1,13 +1,17 @@
 # Copyright 2026 Caio Figueirôa
 # SPDX-License-Identifier: Apache-2.0
 
+import contextlib
+import io
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from guizo_tools import watch  # noqa: E402
+from guizo_tools import cli, watch  # noqa: E402
 from guizo_tools.registry import Upstream  # noqa: E402
 
 BASE_COMMIT = "a" * 40
@@ -53,10 +57,17 @@ class FakeForge:
 
     def __call__(self, query):
         self.queries.append(query)
-        data = {}
+        data, errors = {}, []
         for alias, owner, name in __import__("re").findall(r'(r\d+): repository\(owner: "([^"]+)", name: "([^"]+)"\)', query):
             data[alias] = self.nodes.get(f"{owner}/{name}")
-        return {"data": data}
+            if data[alias] is None:
+                message = f"Could not resolve to a Repository with the name '{owner}/{name}'."
+                errors.append({"type": "NOT_FOUND", "path": [alias], "message": message})
+        return {"data": data, "errors": errors} if errors else {"data": data}
+
+
+# What the forge answers, with the status 200, to a request over the rate limit.
+LIMITED = {"errors": [{"type": "RATE_LIMITED", "message": "API rate limit exceeded for user ID 1."}]}
 
 
 UPSTREAMS = [
@@ -120,6 +131,32 @@ class WatchTest(unittest.TestCase):
     def test_a_missing_repository_is_reported_and_not_fatal(self):
         new = self.take({"up/base": node(license="Apache-2.0")})
         self.assertIn(("lib", "MISSING"), kinds(watch.diff(UPSTREAMS, None, new)))
+
+    def test_only_the_repository_that_the_forge_did_not_find_is_missing(self):
+        new = self.take({"up/base": node(license="Apache-2.0")})
+        self.assertEqual(kinds(watch.diff(UPSTREAMS, None, new)), [("base", "FIRST_SEEN"), ("lib", "MISSING")])
+        self.assertEqual(new["upstreams"]["base"]["head_oid"], BASE_COMMIT)
+
+    def test_a_refused_request_stops_the_snapshot(self):
+        with self.assertRaisesRegex(RuntimeError, "RATE_LIMITED: API rate limit exceeded"):
+            watch.snapshot(UPSTREAMS, lambda query: LIMITED, "t")
+
+    def test_an_answer_that_leaves_a_repository_out_without_a_reason_stops_the_snapshot(self):
+        for answer in ({}, {"data": None}, {"data": {"r0": node(), "r1": None}}):
+            with self.subTest(answer=answer), self.assertRaisesRegex(RuntimeError, "nothing about up/.*gave no reason"):
+                watch.snapshot(UPSTREAMS, lambda query, answer=answer: answer, "t")
+        with self.assertRaisesRegex(RuntimeError, "Bad credentials"):
+            watch.snapshot(UPSTREAMS, lambda query: {"message": "Bad credentials"}, "t")
+
+    def test_the_command_says_why_and_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as folder:
+            files = [Path(folder) / name for name in ("snapshot.json", "report.md")]
+            said = io.StringIO()
+            with mock.patch.object(cli, "_transport", return_value=lambda query: LIMITED), contextlib.redirect_stderr(said):
+                status = cli.main(["watch", "--out", str(files[0]), "--markdown", str(files[1]), "--fail-on", "MISSING"])
+            self.assertEqual(status, 2)
+            self.assertIn("API rate limit exceeded", said.getvalue())
+            self.assertEqual([file for file in files if file.exists()], [])
 
     def test_a_repository_that_the_registry_calls_gone_is_no_event_until_it_is_back(self):
         upstreams = [upstream("lib", "up/lib", gone="2026-12-24")]
