@@ -12,109 +12,34 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from guizo_tools import outside_tests  # noqa: E402
 
 
-class Twin(unittest.TestCase):
-    def test_the_result_of_main_becomes_the_status(self):
-        made = outside_tests.twin("#[derive(Drop)]\nstruct A;\n#[derive(Clone, Drop)]\nstruct B;\nfn main() -> u8 { 3 }\n")
-        self.assertNotIn("Drop", made)
-        self.assertIn("#[derive(Clone)]\nstruct B;", made)
-        self.assertIn("fn rattle_main() -> u8 { 3 }", made)
-        self.assertIn("std::process::exit(rattle_main() as i32)", made)
-
-    def test_another_main_is_refused(self):
-        with self.assertRaises(ValueError):
-            outside_tests.twin("fn main() {}")
-
-
-class Endings(unittest.TestCase):
-    def test_a_panic_is_one_ending_in_both(self):
-        self.assertEqual(outside_tests.ending(-4), outside_tests.ending(101, b"some output"))
-
-    def test_the_output_counts(self):
-        self.assertNotEqual(outside_tests.ending(0, b"1 2"), outside_tests.ending(0, b"2 1"))
-        self.assertNotEqual(outside_tests.ending(0), outside_tests.ending(None))
-        self.assertEqual(outside_tests.ending(-11)["ended"], "signal 11")
-
-    def test_how_two_differ(self):
-        one, other, refused = outside_tests.ending(1), outside_tests.ending(2), {"refused": "error"}
-        for compiler, rustc, wanted in ((one, one, None), (one, other, "C≠X"), (refused, one, "C-refuses"),
-                                        (one, refused, "X-refuses"), (refused, refused, None)):
-            with self.subTest(wanted=wanted):
-                self.assertEqual(outside_tests.differences_shown(compiler, rustc), wanted)
-
-
-class Machine:
-    """Stands for the two compilers and for what they make: a source says in its first line how its program ends."""
-
-    def __init__(self):
-        self.commands = []
-
-    def __call__(self, command, limit, folder):
-        self.commands.append(command)
-        if "-o" in command or "--output" in command:
-            made = Path(command[command.index("-o" if "-o" in command else "--output") + 1])
-            source = Path(command[-1].rpartition("=")[2].split(",")[0])
-            says = dict(word.split("=") for word in source.read_text(encoding="utf-8").splitlines()[0].split()[1:])
-            wanted = says.get("rustc" if command[0] == "rustc" else "guizo", "0")
-            if wanted == "refused":
-                return 1, b"", "error: no"
-            made.write_text(wanted, encoding="utf-8")
-            return 0, b"", ""
-        return int(Path(command[0]).read_text(encoding="utf-8")), b"", ""
+def one(name, answer="shows", first_release="shows", found="C≠X", **more):
+    """One item as faults.py of TwinRattle writes it."""
+    return {"id": name, "answer": answer, "expected": "C≠X", "found": found, "first_release": first_release, "says": "It | differs",
+            "line": 7, "compiler": {"ends": "status 1"}, "rustc": {"ends": "status 0"}, **more}
 
 
 class Faults(unittest.TestCase):
-    def setUp(self):
-        folder = tempfile.TemporaryDirectory()
-        self.addCleanup(folder.cleanup)
-        self.home = Path(folder.name) / "home"
-        self.items = Path(folder.name) / "items"
-        (self.home / "toolchain/steps").mkdir(parents=True)
-        (self.home / "toolchain/steps/layout").write_text("BIN=out/bin\nLIBRARY=core,std\nDEPS=std,core\n", encoding="utf-8")
-        self.items.mkdir()
-        self.machine = Machine()
-
-    def item(self, name, says, expected="C≠X", status="reproduced", dep=False, **more):
-        folder = self.items / name
-        folder.mkdir()
-        about = {"kfb_id": name, "quote": "It | differs", "line": 7, "expected_detection": expected, "status": status, **more}
-        (folder / "meta.json").write_text(json.dumps(about), encoding="utf-8")
-        if says is not None:
-            (folder / "case.rs").write_text(f"// {says}\nfn main() -> u8 {{ 0 }}\n", encoding="utf-8")
-        if dep:
-            (folder / "dep.rs").write_text("// rustc=0\n", encoding="utf-8")
-
-    def ask(self):
-        return outside_tests.faults(self.items, outside_tests.Builds(self.home, self.machine))
+    def read(self, *items):
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            (folder / "facts.tsv").write_text("case\tfaults\n", encoding="utf-8")
+            (folder / "faults.json").write_text(json.dumps({"items": items}), encoding="utf-8")
+            return outside_tests.record([folder])
 
     def test_what_is_gone_and_what_is_new(self):
-        self.item("A", "guizo=1 rustc=2")
-        self.item("B", "guizo=1 rustc=1")
-        self.item("C", "guizo=refused rustc=1", expected="C-refuses", status="not-reproduced")
-        self.item("D", "guizo=1 rustc=2", expected="R≠C")
-        self.item("E", None)
-        found = self.ask()
-        self.assertEqual((found["items"], found["asked"], found["showed_in_the_base"], found["shows_here"]), (5, 3, 2, 2))
+        made = self.read(one("A"), one("B", "as rustc", found=None), one("C", first_release="doesn't"), one("D", "as rustc", "doesn't", None))
+        found = made["cases"]["faults"]["found"]
+        self.assertEqual((found["asked"], found["showed_in_the_base"], found["shows_here"]), (4, 2, 2))
         self.assertEqual((found["gone"], found["new"]), (["B"], ["C"]))
+        self.assertEqual(outside_tests.problems(made), ["C shows here, and did not in the base"])
 
     def test_another_difference_than_the_expected_one_is_not_the_fault(self):
-        self.item("A", "guizo=refused rustc=2")
-        found = self.ask()["each"][0]
-        self.assertEqual((found["found"], found["shows"]), ("C-refuses", False))
+        found = self.read(one("A", "refused", found="C-refuses"))["cases"]["faults"]["found"]["each"][0]
+        self.assertEqual((found["found"], found["answer"], found["shows"]), ("C-refuses", "refused", False))
 
-    def test_the_second_crate_and_the_edition(self):
-        self.item("A", "guizo=1 rustc=refused", expected="X-refuses", dep=True, edition="2021")
-        self.assertEqual(self.ask()["gone"], [])
-        ours = next(it for it in self.machine.commands if "--unproved" in it)
-        self.assertEqual(ours[ours.index("--edition") + 1], "kfb/2021")
-        self.assertTrue(ours[-1].endswith("case.rs,dep,std,core"), ours[-1])
-        self.assertTrue(any(it.startswith("core=") and it.endswith("core.rti") for it in ours))
-        theirs = [it for it in self.machine.commands if it[0] == "rustc"][-1]
-        self.assertIn("--extern", theirs)
-        self.assertEqual(theirs[theirs.index("--edition") + 1], "2021")
-
-    def test_a_folder_without_items_is_an_error(self):
+    def test_a_file_without_faults_is_an_error(self):
         with self.assertRaises(ValueError):
-            self.ask()
+            self.read()
 
 
 def verdicts(new, proved):
@@ -213,7 +138,7 @@ class TheRecord(unittest.TestCase):
             with self.assertRaises(ValueError):
                 outside_tests.record([folder])
             (folder / "facts.tsv").write_text("case\tfaults\n", encoding="utf-8")
-            (folder / "faults.json").write_text("{}", encoding="utf-8")
+            (folder / "faults.json").write_text(json.dumps({"items": [one("A")]}), encoding="utf-8")
             self.assertEqual(outside_tests.record([folder], {"databaseId": 7, "other": 1})["run"]["databaseId"], 7)
             with self.assertRaises(ValueError):
                 outside_tests.record([folder, folder])

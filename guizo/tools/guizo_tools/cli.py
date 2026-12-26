@@ -601,16 +601,6 @@ def cmd_original_tests(args: argparse.Namespace) -> int:
     return _fail(f"original tests against {args.compare.name}", original_tests.differences(new, record))
 
 
-def cmd_outside_faults(args: argparse.Namespace) -> int:
-    try:
-        found = outside_tests.faults(args.items, outside_tests.Builds(args.home))
-    except (OSError, ValueError, RuntimeError) as error:
-        return _fail("outside faults", [str(error)])
-    args.out.write_text(json.dumps(found, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
-    print(f"outside faults: {found['shows_here']} of {found['asked']} show, and {found['showed_in_the_base']} did in the base")
-    return 0
-
-
 def cmd_outside_tests(args: argparse.Namespace) -> int:
     try:
         run = json.loads(args.run_json.read_text(encoding="utf-8")) if args.run_json else None
@@ -870,12 +860,6 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_argument("--compare", type=Path, help="a written record that the tests must still agree with")
     sub.add_argument("--out", help="write the record here instead of printing it")
     sub.set_defaults(run=cmd_original_tests)
-
-    sub = commands.add_parser("outside-faults", help="ask the compiler about the faults that TwinRattle has a program for")
-    sub.add_argument("items", type=Path, help="the folder of its items, one for each fault")
-    sub.add_argument("--home", type=Path, required=True, help="the folder of the installed compiler")
-    sub.add_argument("--out", type=Path, required=True, help="write what each program did here, as JSON")
-    sub.set_defaults(run=cmd_outside_faults)
 
     sub = commands.add_parser("outside-tests", help="read what guizo/ci/outside-tests.sh left into one record")
     sub.add_argument("folder", nargs="+", type=Path, help="the output folder of one case")
