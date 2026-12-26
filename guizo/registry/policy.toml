@@ -520,10 +520,14 @@ paths = [
   "rattle/compiler/driver/src/passes/failures.rt",
   "rattle/compiler/typeck/src/checker/constants/promotion/pointers.rt",
   "rattle/compiler/typeck/src/context.rt",
-  "rattle/compiler/typeck/src/context/terms.rt",
 ]
 kind = "modified"
 reason = "Correction borrowed-constants of guizo/registry/corrections.toml: a borrowed constant has a static in a function that has a raw pointer."
+
+[[divergence]]
+path = "rattle/compiler/typeck/src/context/terms.rt"
+kind = "modified"
+reason = "Correction borrowed-constants of guizo/registry/corrections.toml: a borrowed constant has a static in a function that has a raw pointer. Correction function-any of guizo/registry/corrections.toml: a function's name and a closure have an id as `Any`."
 
 [[divergence]]
 paths = [
@@ -573,11 +577,15 @@ reason = "Correction named-impl-lifetimes of guizo/registry/corrections.toml: it
 
 [[divergence]]
 paths = [
-  "rattle/compiler/typeck/src/checker/calls/function_names.rt",
   "rattle/compiler/typeck/src/checker/operators.rt",
 ]
 kind = "modified"
 reason = "Correction names-in-constants of guizo/registry/corrections.toml: the name of a function has its own type in a constant."
+
+[[divergence]]
+path = "rattle/compiler/typeck/src/checker/calls/function_names.rt"
+kind = "modified"
+reason = "Correction names-in-constants of guizo/registry/corrections.toml: the name of a function has its own type in a constant. Correction function-any of guizo/registry/corrections.toml: a function's name and a closure have an id as `Any`."
 
 [[divergence]]
 paths = [
@@ -810,12 +818,16 @@ reason = "Correction test-names of guizo/registry/corrections.toml: its tests."
 [[divergence]]
 paths = [
   "rattle/compiler/typeck/src/checker/calls/arguments.rt",
-  "rattle/compiler/typeck/src/checker/closures.rt",
   "rattle/compiler/typeck/src/checker/forms.rt",
   "rattle/third_party/rust/compiler/typeck/src/checker/calls.rt",
 ]
 kind = "modified"
 reason = "Correction closure-results of guizo/registry/corrections.toml: the type that a call is expected to have stays out of its closure."
+
+[[divergence]]
+path = "rattle/compiler/typeck/src/checker/closures.rt"
+kind = "modified"
+reason = "Correction closure-results of guizo/registry/corrections.toml: the type that a call is expected to have stays out of its closure. Correction function-any of guizo/registry/corrections.toml: a function's name and a closure have an id as `Any`."
 
 [[divergence]]
 paths = [
@@ -1050,7 +1062,7 @@ reason = "Corrections contract-patterns, long-tuple-default, deref-move, builtin
 [[divergence]]
 path = "rattle/tests/dialect/README.md"
 kind = "modified"
-reason = "Corrections long-tuple-default, array-pattern-drops, derive-order and reference-paths of guizo/registry/corrections.toml: what the page says of them. Correction constant-values of guizo/registry/corrections.toml: what the page says of it."
+reason = "Corrections long-tuple-default, array-pattern-drops, derive-order and reference-paths of guizo/registry/corrections.toml: what the page says of them. Correction constant-values of guizo/registry/corrections.toml: what the page says of it. Correction function-any of guizo/registry/corrections.toml: what holds of such an id."
 
 [[divergence]]
 path = "rattle/compiler/elaborate/proofs/Invariants.antt"
@@ -1060,7 +1072,7 @@ reason = "Corrections array-pattern-drops, hidden-alternatives and transmuted-si
 [[divergence]]
 path = "rattle/compiler/typeck/proofs/Invariants.antt"
 kind = "modified"
-reason = "Corrections generic-future-constants, own-nth and closure-results of guizo/registry/corrections.toml: the proofs that go with them."
+reason = "Corrections generic-future-constants, own-nth and closure-results of guizo/registry/corrections.toml: the proofs that go with them. Correction function-any of guizo/registry/corrections.toml: the proofs that go with it."
 
 [[divergence]]
 path = "rattle/compiler/resolve/src/steps/derived.rt"
@@ -1438,6 +1450,41 @@ reason = "Correction untyped-theorems of guizo/registry/corrections.toml: tests 
 path = "rattle/compiler/cli/rattle/src/proofs.rt"
 kind = "modified"
 reason = "Correction untyped-theorems of guizo/registry/corrections.toml: the theorem of a library asks for `--then-typing`. Correction axiom-lists of guizo/registry/corrections.toml: a list of axioms names its executable."
+
+[[divergence]]
+paths = [
+  "rattle/compiler/traits/src/solver/spelling.rt",
+  "rattle/compiler/traits/src/solver/spelling/template.rt",
+  "rattle/compiler/typeck/src/checker.rt",
+  "rattle/compiler/typeck/src/checker/calls/function_values.rt",
+  "rattle/compiler/typeck/src/checker/methods/boxing.rt",
+  "rattle/compiler/types/src/inference.rt",
+  "rattle/library/core/src/any.rt",
+]
+kind = "modified"
+reason = "Correction function-any of guizo/registry/corrections.toml: a function's name and a closure have an id as `Any`."
+
+[[divergence]]
+path = "rattle/compiler/typeck/proofs/Invariants/Checker/Calls/FunctionValues.antt"
+kind = "modified"
+reason = "Correction function-any of guizo/registry/corrections.toml: the proofs that go with it."
+
+[[divergence]]
+paths = [
+  "rattle/tests/errors/traits/any.rt",
+  "rattle/tests/errors/traits/any.stderr",
+]
+kind = "modified"
+reason = "Correction function-any of guizo/registry/corrections.toml: its tests."
+
+[[divergence]]
+paths = [
+  "rattle/tests/dialect/function_ids/BUILD.bazel",
+  "rattle/tests/dialect/function_ids/expected.txt",
+  "rattle/tests/dialect/function_ids/src/main.rs",
+]
+kind = "added"
+reason = "Correction function-any of guizo/registry/corrections.toml: its tests."
 
 [[divergence]]
 paths = [
