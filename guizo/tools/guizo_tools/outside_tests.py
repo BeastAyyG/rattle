@@ -1,42 +1,26 @@
 # Copyright 2026 Caio Figueirôa
 # SPDX-License-Identifier: Apache-2.0
-#
-# `twin`, `ending` and the commands of `Builds` are adapted by the Guizo project from `src/twinrattle/kfb.py` and
-# `src/twinrattle/build_c.py` of TwinRattle (https://github.com/SuarezPM/RATTLEd) at commit
-# 216b618d90c4361f2b11750004f2d0d7ad098af1, by Pablo M. Suárez, under Apache-2.0. What changed: the compiler and its
-# library are those that Guizo publishes, a program that hangs has an ending of its own, and nothing is written into the
-# folder of an item.
 
 """What tests that other projects wrote say of Guizo.
 
 guizo/ci/outside-tests.sh takes each project at a fixed commit and runs one of three cases:
 
-faults   TwinRattle has a small program for each fault of the front end that the base documents. This builds the program
-         with the published compiler and with rustc, and says whether the two still differ as the base says.
+faults   TwinRattle has a small program for each fault of the front end that the base documents, and a script that builds
+         them with the published compiler and with rustc. This reads which of the faults still show.
 kernels  rattle-specgap changes proof terms at random and asks both kernels of AnTT about each. This reads what it left.
 speed    rattle-bench has the same programs in several languages. This reads the lines that they print.
 """
 
 from __future__ import annotations
 
-import hashlib
 import json
-import re
-import signal
 import statistics
-import subprocess
-import tempfile
 from collections import Counter
-from collections.abc import Callable, Iterable
+from collections.abc import Iterable
 from pathlib import Path
 
 SCHEMA = 1
 RUN_JSON_FIELDS = "databaseId,url,headSha,headBranch,event,createdAt,conclusion,workflowName"
-# The items of TwinRattle whose program tests the compiler. The others are about the reference front end, or about
-# something that no program shows.
-OF_THE_COMPILER = ("C≠X", "C-refuses", "X-refuses")
-# How long a built program may run, and one build.
-HANGS, BUILD_HANGS = 60, 600
 # The two fixtures that antt-core refuses on purpose, though `antt check` accepts them: its input may not declare a name
 # under `Prim`.
 REFUSED_ON_PURPOSE = {
@@ -48,135 +32,24 @@ DECIDED = {"accept", "reject"}
 
 # ---- faults
 
-def twin(source: str) -> str:
-    """The same program for rustc: `fn main() -> u8` becomes a function whose result is the exit status."""
-    if "fn main() -> u8" not in source:
-        raise ValueError("a program without a twin of its own needs `fn main() -> u8`")
-    # Rust has no `Drop` that can be derived.
-    source = re.sub(r"(?m)^\s*#\[derive\(Drop\)\]\n", "", source)
-
-    def without_drop(found: re.Match) -> str:
-        names = [it.strip() for it in found[1].split(",")]
-        return f"#[derive({', '.join(it for it in names if it != 'Drop')})]"
-
-    source = re.sub(r"#\[derive\(([^)]*)\)\]", without_drop, source)
-    return (source.replace("fn main() -> u8", "fn rattle_main() -> u8", 1)
-            + "\nfn main() {\n    std::process::exit(rattle_main() as i32);\n}\n")
-
-
-def ending(status: int | None, output: bytes = b"") -> dict:
-    """How a program ended. The status is as Python has it, or None for one that hangs. A panic ends a program of Rattle
-    by the signal SIGILL, and one of rustc with the status 101, so both have the same ending."""
-    if status is None:
-        return {"ended": "hangs"}
-    if status in (-signal_number("SIGILL"), 101):
-        return {"ended": "panics"}
-    ended = f"signal {-status}" if status < 0 else f"status {status}"
-    return {"ended": ended, "output": hashlib.sha256(output).hexdigest()}
-
-
-def signal_number(name: str) -> int:
-    """SIGILL is 4 on Linux and on Windows, where the tests of this file run too."""
-    return int(getattr(signal, name))
-
-
-def differences_shown(compiler: dict, rustc: dict) -> str | None:
-    """How the two differ, in the words of TwinRattle: C is the compiler and X is rustc."""
-    if "refused" in compiler:
-        return None if "refused" in rustc else "C-refuses"
-    if "refused" in rustc:
-        return "X-refuses"
-    return "C≠X" if compiler != rustc else None
-
-
-Run = Callable[..., "tuple[int | None, bytes, str]"]
-
-
-def run_command(command: list[str], limit: int, folder: Path) -> tuple[int | None, bytes, str]:
-    """The status, the output and the first line of the errors. The status is None when the time ran out."""
-    try:
-        done = subprocess.run(command, cwd=folder, stdin=subprocess.DEVNULL, capture_output=True, timeout=limit)
-    except subprocess.TimeoutExpired:
-        return None, b"", "the time ran out"
-    errors = done.stderr.decode("utf-8", "replace").strip().splitlines()
-    return done.returncode, done.stdout, next((it for it in errors if "error" in it), errors[0] if errors else "")
-
-
-class Builds:
-    """Builds one program with each of the two compilers, and runs what they made."""
-
-    def __init__(self, home: Path, run: Run = run_command):
-        layout = dict(line.split("=", 1) for line in (home / "toolchain/steps/layout").read_text(encoding="utf-8").split("\n") if "=" in line)
-        folder = home / "toolchain/root" / layout["BIN"] / "library"
-        self.compiler = home / "bin/rattle"
-        self.names = layout["LIBRARY"]
-        self.below = layout["DEPS"]
-        self.library = [f"{it}={folder / it / it}.rti" for it in self.names.split(",")]
-        self.run = run
-
-    def end(self, program: Path, folder: Path) -> dict:
-        status, output, _ = self.run([str(program)], HANGS, folder)
-        return ending(status, output)
-
-    def with_guizo(self, source: Path, beside: Path | None, edition: str | None, folder: Path) -> dict:
-        command = [str(self.compiler), "build", "--unproved", "--crate-name", "kfb", "--output", str(folder / "ours"),
-                   "--library-crates", self.names, *(["--edition", f"kfb/{edition}"] if edition else []), *self.library]
-        if beside:
-            command += [f"dep={beside},{self.below}"]
-        command += [f"kfb={source},{'dep,' if beside else ''}{self.below}"]
-        status, _, errors = self.run(command, BUILD_HANGS, folder)
-        return self.end(folder / "ours", folder) if status == 0 else {"refused": errors[:300]}
-
-    def with_rustc(self, source: Path, beside: Path | None, edition: str | None, folder: Path) -> dict:
-        named = []
-        if beside:
-            library = folder / "libdep.rlib"
-            status, _, errors = self.run(["rustc", "-O", "--edition", "2024", "--crate-type", "lib", "--crate-name", "dep", "-o", str(library), str(beside)],
-                                         BUILD_HANGS, folder)
-            if status != 0:
-                raise RuntimeError(f"rustc refused {beside}: {errors}")
-            named = ["--extern", f"dep={library}"]
-        status, _, errors = self.run(["rustc", *named, "-O", "-C", "overflow-checks=on", "--edition", edition or "2024", "--crate-name", "twin",
-                                      "-o", str(folder / "theirs"), str(source)], BUILD_HANGS, folder)
-        return self.end(folder / "theirs", folder) if status == 0 else {"refused": errors[:300]}
-
-
-def fault(item: Path, builds: Builds) -> dict | None:
-    """What one item shows today, or None for an item that does not ask about the compiler."""
-    about = json.loads((item / "meta.json").read_text(encoding="utf-8"))
-    source = next((it for it in (item / "case.rt", item / "case.rs") if it.is_file()), None)
-    if about.get("expected_detection") not in OF_THE_COMPILER or source is None:
-        return None
-    beside = item / "dep.rs" if (item / "dep.rs").is_file() else None
-    with tempfile.TemporaryDirectory(prefix="fault-") as name:
-        folder = Path(name)
-        rust = item / "case.twin.rs"
-        if not rust.is_file():
-            rust = folder / "twin.rs"
-            rust.write_text(twin(source.read_text(encoding="utf-8")), encoding="utf-8", newline="\n")
-        compiler = builds.with_guizo(source, beside, about.get("edition"), folder)
-        rustc = builds.with_rustc(rust, beside, about.get("edition"), folder)
-    shown = differences_shown(compiler, rustc)
-    return {
-        "id": about["kfb_id"],
-        "says": about["quote"],
-        "line": about["line"],
-        "expected": about["expected_detection"],
-        "found": shown,
-        "shows": shown == about["expected_detection"],
-        "showed_in_the_base": about["status"] == "reproduced",
-        "compiler": compiler,
-        "rustc": rustc,
-    }
-
-
-def faults(items: Path, builds: Builds) -> dict:
-    read = [fault(item, builds) for item in sorted(items.iterdir()) if (item / "meta.json").is_file()]
-    listed = [it for it in read if it]
+def faults(printed: Path) -> dict:
+    """What `scripts/faults.py` of TwinRattle wrote. It builds each program with the compiler and with rustc, and says
+    `shows` if they differ in the way that the base documents. Its other answers, such as `refused`, are no fault."""
+    listed = [{
+        "id": it["id"],
+        "says": it["says"],
+        "line": it["line"],
+        "expected": it["expected"],
+        "found": it["found"],
+        "answer": it["answer"],
+        "shows": it["answer"] == "shows",
+        "showed_in_the_base": it["first_release"] == "shows",
+        "compiler": it["compiler"],
+        "rustc": it["rustc"],
+    } for it in json.loads(printed.read_text(encoding="utf-8"))["items"]]
     if not listed:
-        raise ValueError(f"{items} has no item about the compiler")
+        raise ValueError(f"{printed} has no fault")
     return {
-        "items": len(read),
         "asked": len(listed),
         "showed_in_the_base": sum(it["showed_in_the_base"] for it in listed),
         "shows_here": sum(it["shows"] for it in listed),
@@ -266,7 +139,7 @@ def read_case(folder: Path) -> dict:
     about = facts(folder)
     match name := about.pop("case", None):
         case "faults":
-            found = json.loads((folder / "faults.json").read_text(encoding="utf-8"))
+            found = faults(folder / "faults.json")
         case "kernels":
             found = kernels(folder / "baseline.jsonl", folder / "campaign/runs.jsonl")
         case "speed":
